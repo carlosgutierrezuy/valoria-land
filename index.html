@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Valoria Land</title>
+<meta name="description" content="Juego gratuito de aventura y acción en un mundo de bloques. Descarga, ranking global y noticias de los jugadores.">
+<link rel="canonical" href="https://carlosgutierrezuy.github.io/valoria-land/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Valoria Land">
+<meta property="og:description" content="Construye tu aldea, cruza los portales y reta a sus jefes. Gratis para Windows.">
+<meta property="og:image" content="https://carlosgutierrezuy.github.io/valoria-land/img/compartir.jpg">
+<meta property="og:url" content="https://carlosgutierrezuy.github.io/valoria-land/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icono.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+	<nav>
+		<a href="#juego" data-t="game">El juego</a>
+		<a href="#empezar" data-t="startNav">Cómo empezar</a>
+		<a class="live" href="#ranking" data-t="ranking">Ranking</a>
+		<a class="live" href="#noticias" data-t="news">Noticias</a>
+		<button id="lang" type="button" lang="en">English</button>
+	</nav>
+	<div class="title">
+		<h1><img src="img/logo.webp" alt="Valoria Land" width="420" height="510"></h1>
+		<p data-t="lead">Construye tu aldea, cruza los portales y reta a lo que espera dentro.</p>
+		<a class="get" href="https://github.com/carlosgutierrezuy/valoria-land-descargas/releases/download/gratis/ValoriaLand.zip" data-t="download">Descargar gratis para Windows</a>
+	</div>
+</header>
+<main>
+	<section class="about" id="juego">
+		<h2 data-t="aboutTitle">Tu aldea, tus portales, tu leyenda</h2>
+		<p data-t="about1">Elige una de las cinco clases y sube hasta el nivel 500. Tu clase evoluciona dos veces y, al llegar arriba, puedes hacer un reset y empezar de nuevo más fuerte.</p>
+		<p data-t="about2">Fuera, un mundo que se mina y se construye; dentro de los portales, mazmorras con su jefe. La edición gratuita se juega en solitario o con quien esté en tu misma red.</p>
+	</section>
+	<section class="show">
+		<h2 data-t="showTitle">Así se ve</h2>
+		<video controls preload="none" playsinline poster="video/todos-juntos.webp" width="720" height="1280" src="video/todos-juntos.mp4" aria-label="Tráiler de Valoria Land, 15 segundos"></video>
+		<ul>
+			<li><a href="capturas/aldea.webp"><img src="capturas/aldea.webp" alt="La aldea al amanecer, con ovejas, huertos e islas flotantes al fondo" width="1280" height="720" loading="lazy"></a></li>
+			<li><a href="capturas/magma.webp"><img src="capturas/magma.webp" alt="El Demonio de Magma en su foso" width="1280" height="720" loading="lazy"></a></li>
+			<li><a href="capturas/portal.webp"><img src="capturas/portal.webp" alt="El portal de la Mazmorra del Guardián, de noche" width="1280" height="720" loading="lazy"></a></li>
+			<li><a href="capturas/eclipse.webp"><img src="capturas/eclipse.webp" alt="Tres sombras atacan en el Umbral del Eclipse" width="1280" height="720" loading="lazy"></a></li>
+			<li><a href="capturas/aldea_aire.webp"><img src="capturas/aldea_aire.webp" alt="Una aldea de mármol vista desde el aire" width="1280" height="720" loading="lazy"></a></li>
+			<li><a href="capturas/exposicion.webp"><img src="capturas/exposicion.webp" alt="La sala de exposición con armaduras y armas" width="1280" height="720" loading="lazy"></a></li>
+		</ul>
+	</section>
+	<section class="start" id="empezar">
+		<h2 data-t="startTitle">Empieza en tres pasos</h2>
+		<ol>
+			<li data-t="step1">Descarga el archivo ZIP. Ocupa 56 MB y no hace falta registrarse.</li>
+			<li data-t="step2">Descomprímelo entero en una carpeta: clic derecho, «Extraer todo».</li>
+			<li data-t="step3">Abre ValoriaLand.exe y crea tu personaje. Las versiones nuevas te llegan desde el propio juego.</li>
+		</ol>
+		<p data-t="warn">Es un juego independiente y aún no lleva firma de Microsoft, así que Windows puede avisar al abrirlo la primera vez. Descárgalo solo desde esta página. Si confías en él, pulsa «Más información» y «Ejecutar de todas formas».</p>
+		<p data-t="lan">Para jugar en compañía con la edición gratuita, todos tenéis que estar en la misma red, por ejemplo el wifi de casa.</p>
+		<a class="get" href="https://github.com/carlosgutierrezuy/valoria-land-descargas/releases/download/gratis/ValoriaLand.zip" data-t="download">Descargar gratis para Windows</a>
+	</section>
+	<section id="ranking" class="live">
+		<h2 data-t="rankingTitle">Ranking global</h2>
+		<p class="sample" hidden data-t="sample">Estos personajes son de ejemplo: el ranking aún no está en marcha.</p>
+		<div class="filter" id="filter" role="group" aria-label="Clase"></div>
+		<div id="profile" hidden tabindex="-1"></div>
+		<table>
+			<thead><tr><th data-t="place">Puesto</th><th data-t="character">Personaje</th><th data-t="level">Nivel</th><th data-t="resets">Resets</th></tr></thead>
+			<tbody id="rows"></tbody>
+		</table>
+		<p id="rankState" role="status"></p>
+		<button id="more" type="button" hidden data-t="more">Ver más</button>
+		<p class="how" data-t="how">Para aparecer aquí: en el juego, abre «Mi lobby», entra en «Ranking global» y pulsa «Participar». Es voluntario.</p>
+	</section>
+	<section id="noticias" class="live">
+		<h2 data-t="newsTitle">Últimas hazañas</h2>
+		<ul id="feed"></ul>
+		<p id="feedState" role="status"></p>
+	</section>
+</main>
+<footer>
+	<p data-t="cookies">Esta web no usa cookies ni estadísticas.</p>
+	<a class="live" href="privacidad.html" data-t="privacy">Privacidad</a>
+</footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

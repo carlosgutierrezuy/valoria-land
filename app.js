@@ -1,0 +1,189 @@
+// Web de Valoria Land. Lo que llega del servidor lo han escrito otros: siempre con textContent.
+"use strict";
+{
+	const { URL: BASE, KEY } = window.CONFIG;
+	const LIVE = Boolean(BASE && KEY);
+	const SHOW = LIVE || location.search === "?ejemplo";  // sin servidor, el ranking solo se ve así, con datos de ejemplo
+	const PAGE = 50;
+	const $ = (id) => document.getElementById(id);
+	const CLASSES = { caballero: ["Caballero", "Knight"], arcanista: ["Arcanista", "Arcanist"], centinela: ["Centinela", "Sentinel"], oraculo: ["Oráculo", "Oracle"], nigromante: ["Nigromante", "Necromancer"] };
+	// El español de la página está en el HTML; aquí va su inglés y lo que se escribe desde el código.
+	const EN = {
+		ranking: "Ranking", news: "News", lead: "Build your village, step through the portals and challenge what waits inside.",
+		game: "The game", startNav: "How to start", showTitle: "See it in action", startTitle: "Start in three steps",
+		step1: "Download the ZIP file. It is 56 MB and needs no sign-up.", step2: "Extract all of it into a folder: right-click, “Extract All”.",
+		step3: "Open ValoriaLand.exe and create your character. New versions arrive from inside the game.",
+		warn: "This is an independent game that is not signed with Microsoft yet, so Windows may warn you the first time you open it. Download it only from this page. If you trust it, press “More info” and “Run anyway”.",
+		lan: "To play together with the free edition, everyone must be on the same network, such as your home wifi.", cookies: "This website uses no cookies or analytics.",
+		download: "Download free for Windows", aboutTitle: "Your village, your portals, your legend",
+		about1: "Choose one of five classes and climb to level 500. Your class evolves twice and, once at the top, you can reset and start again stronger.",
+		about2: "Outside, a world to mine and build; inside the portals, dungeons with their own boss. The free edition is played solo or with anyone on your own network.",
+		rankingTitle: "Global ranking", sample: "These are sample characters: the ranking is not running yet.", place: "Place", character: "Character", level: "Level", resets: "Resets", more: "Show more",
+		how: "To appear here: in the game, open “My lobby”, go to “Global ranking” and press “Take part”. It is voluntary.", newsTitle: "Latest feats", privacy: "Privacy",
+	};
+	const SAY = {
+		es: { all: "Todas", classes: "Clase", loading: "Cargando…", empty: "Todavía no hay nadie. Puedes ser la primera persona.", noNews: "Todavía no hay noticias.", fail: "No se pudo cargar. Prueba de nuevo dentro de un rato.", missing: "Este personaje no sale en público.", close: "Cerrar ficha", evolutions: "Evoluciones", bosses: "Jefes", played: "Horas jugadas",
+			nivel: (v) => ` ha llegado al nivel ${v}.`, evolucion: (v) => v > 1 ? " ha evolucionado por segunda vez." : " ha evolucionado.", reset: (v) => ` ha hecho su reset ${v}.` },
+		en: { all: "All", classes: "Class", loading: "Loading…", empty: "Nobody here yet. You could be the first.", noNews: "No news yet.", fail: "Could not load. Try again in a while.", missing: "This character is not public.", close: "Close profile", evolutions: "Evolutions", bosses: "Bosses", played: "Hours played",
+			nivel: (v) => ` reached level ${v}.`, evolucion: (v) => v > 1 ? " evolved for the second time." : " evolved.", reset: (v) => ` completed reset ${v}.` },
+	};
+	const spanish = {};
+	for (const e of document.querySelectorAll("[data-t]")) spanish[e.dataset.t] = e.textContent;
+	let lang = "es";
+	try { lang = localStorage.getItem("lang") || (navigator.language.startsWith("es") ? "es" : "en"); } catch { /* sin almacenamiento */ }
+	if (!SAY[lang]) lang = "en";
+	let cls = null, people = [], news = null, turn = 0, rankSay = "loading", feedSay = "loading", full = false, open = null, openTurn = 0;
+	const say = () => SAY[lang];
+	const className = (c) => CLASSES[c][lang === "es" ? 0 : 1];
+
+	// ------------------------------------------------------------ datos
+
+	const sampleId = (i) => `00000000-0000-4000-8000-${String(i).padStart(12, "0")}`;
+	const SAMPLE = [["Lumbre", "caballero", 212, 1, 2, 9, 412], ["Brisa del Norte", "centinela", 447, 0, 2, 10, 301], ["Umbra", "nigromante", 318, 0, 2, 8, 233], ["Sol de Alba", "oraculo", 251, 0, 2, 6, 180], ["Cuarzo", "arcanista", 164, 0, 1, 5, 96], ["Roble", "caballero", 97, 0, 1, 4, 51], ["Musgo", "centinela", 50, 0, 1, 2, 22], ["Tinta", "arcanista", 18, 0, 0, 1, 6]]
+		.map(([name, c, level, resets, evolutions, bosses, hours], i) => ({ place: i + 1, char: sampleId(i), name, class: c, level, resets, evolutions, bosses, played: hours * 3600 }));
+	const SAMPLE_NEWS = [[6, "nivel", 50], [6, "evolucion", 1], [1, "nivel", 400], [0, "reset", 1], [3, "nivel", 250], [4, "nivel", 150]]
+		.map(([i, kind, value], n) => ({ char: SAMPLE[i].char, name: SAMPLE[i].name, class: SAMPLE[i].class, kind, value, at: new Date(Date.now() - (n * 9 + 2) * 3600e3).toISOString() }));
+
+	async function call(name, params) {
+		if (!LIVE) {
+			if (name === "get_feed") return SAMPLE_NEWS;
+			if (name === "get_profile") return SAMPLE.find((p) => p.char === params.p_char) ?? null;
+			return SAMPLE.filter((p) => !params.p_class || p.class === params.p_class).map((p, i) => ({ ...p, place: i + 1 })).slice(params.p_offset);
+		}
+		const r = await fetch(`${BASE}/rest/v1/rpc/${name}`, { method: "POST", headers: { "Content-Type": "application/json", apikey: KEY }, body: JSON.stringify(params), signal: AbortSignal.timeout(15000) });
+		if (!r.ok) throw new Error(String(r.status));
+		return r.json();
+	}
+	const good = (p) => p && typeof p.name === "string" && typeof p.char === "string" && Object.hasOwn(CLASSES, p.class);
+	const list = (v, ok) => {
+		if (!Array.isArray(v)) throw new Error("lista");
+		return v.filter(ok);
+	};
+
+	// ------------------------------------------------------------ pintar
+
+	function el(tag, text, ...kids) {
+		const e = document.createElement(tag);
+		if (text != null) e.textContent = text;
+		e.append(...kids);
+		return e;
+	}
+	function link(p) {
+		const a = el("a", p.name);
+		a.href = "#p=" + encodeURIComponent(p.char);
+		a.dir = "auto";
+		return a;
+	}
+	const num = (v) => Number(v).toLocaleString(lang);
+
+	function paint() {
+		document.documentElement.lang = lang;
+		for (const e of document.querySelectorAll("[data-t]")) e.textContent = (lang === "es" ? spanish : EN)[e.dataset.t];
+		$("lang").textContent = lang === "es" ? "English" : "Español";
+		$("lang").lang = lang === "es" ? "en" : "es";
+		$("filter").setAttribute("aria-label", say().classes);
+		$("filter").replaceChildren(...[null, ...Object.keys(CLASSES)].map((c) => {
+			const b = el("button", c ? className(c) : say().all);
+			b.type = "button";
+			b.setAttribute("aria-pressed", String(c === cls));
+			b.onclick = () => {
+				cls = c;
+				people = [];
+				loadRanking();
+				$("filter").querySelector("[aria-pressed=true]").focus();
+			};
+			return b;
+		}));
+		$("rows").replaceChildren(...people.map((p) => el("tr", null, el("td", num(p.place)), el("td", null, link(p), el("small", className(p.class))), el("td", num(p.level)), el("td", num(p.resets)))));
+		$("rankState").textContent = rankSay ? say()[rankSay] : "";
+		$("more").hidden = !full;
+		$("feed").replaceChildren(...(news ?? []).map((n) => {
+			const at = new Date(n.at);
+			return el("li", null, link(n), say()[n.kind](num(n.value)), el("time", isNaN(at) ? "" : at.toLocaleString(lang, { dateStyle: "medium", timeStyle: "short" })));
+		}));
+		$("feedState").textContent = feedSay ? say()[feedSay] : "";
+		paintProfile();
+	}
+
+	function paintProfile() {
+		const box = $("profile");
+		box.hidden = open === null;
+		if (open === null) return;
+		const close = el("button", say().close);
+		close.type = "button";
+		close.onclick = () => { location.hash = "ranking"; };
+		if (typeof open === "string") {
+			box.replaceChildren(el("p", say()[open]), close);
+			return;
+		}
+		const name = el("h3", open.name);
+		name.dir = "auto";
+		const facts = [["place", open.place], ["level", open.level], ["resets", open.resets], ["evolutions", open.evolutions], ["bosses", open.bosses], ["played", Math.floor(open.played / 3600)]];
+		box.replaceChildren(name, el("p", className(open.class)), el("dl", null, ...facts.map(([k, v]) => el("div", null, el("dt", say()[k] ?? (lang === "es" ? spanish : EN)[k]), el("dd", num(v))))), close);
+	}
+
+	// ------------------------------------------------------------ cargar
+
+	async function loadRanking() {
+		const mine = ++turn;
+		rankSay = "loading";
+		full = false;
+		paint();
+		try {
+			const got = list(await call("get_ranking", { p_limit: PAGE, p_offset: people.length, p_class: cls }), good);
+			if (mine !== turn) return;
+			people = people.concat(got);
+			full = got.length === PAGE;
+			rankSay = people.length ? "" : "empty";
+		} catch {
+			if (mine !== turn) return;
+			rankSay = "fail";
+			full = people.length > 0;
+		}
+		paint();
+	}
+	async function loadFeed() {
+		try {
+			news = list(await call("get_feed", { p_limit: 20 }), (n) => good(n) && ["nivel", "evolucion", "reset"].includes(n.kind));
+			feedSay = news.length ? "" : "noNews";
+		} catch {
+			feedSay = "fail";
+		}
+		paint();
+	}
+	async function loadProfile() {
+		const id = /^#p=([0-9a-f-]{36})$/i.exec(location.hash)?.[1];
+		const mine = ++openTurn;
+		open = id ? "loading" : null;
+		paintProfile();
+		if (!id) return;
+		try {
+			const p = await call("get_profile", { p_char: id });
+			if (mine !== openTurn) return;
+			open = good(p) ? p : "missing";
+		} catch {
+			if (mine !== openTurn) return;
+			open = "fail";
+		}
+		paintProfile();
+		$("profile").scrollIntoView({ block: "center" });
+		$("profile").focus({ preventScroll: true });
+	}
+
+	$("lang").onclick = () => {
+		lang = lang === "es" ? "en" : "es";
+		try { localStorage.setItem("lang", lang); } catch { /* sin almacenamiento */ }
+		paint();
+	};
+	$("more").onclick = loadRanking;
+	document.querySelector(".sample").hidden = LIVE;
+	if (SHOW) {
+		addEventListener("hashchange", loadProfile);
+		loadRanking();
+		loadFeed();
+		loadProfile();
+	} else {
+		for (const e of document.querySelectorAll(".live")) e.hidden = true;
+		paint();
+	}
+}

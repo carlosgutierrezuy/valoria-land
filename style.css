@@ -1,0 +1,93 @@
+@font-face { font-family: Cinzel; src: url(fuentes/Cinzel.ttf); font-weight: 400 900; font-display: swap }
+:root {
+	color-scheme: dark;
+	--deep: #150E0A; --hide: #251A13; --raised: #3D2B1E; --gold: #E5B238; --bronze: #7D5E3C;
+	--turquoise: #12706B; --clay: #C9582F; --cream: #F6E7B8; --text: #E4D8C3;
+}
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-behavior: smooth }
+body { margin: 0; background: var(--hide); color: var(--text); font: 17px/1.55 "Source Sans 3", "Segoe UI", system-ui, sans-serif; overflow-x: clip }
+[hidden] { display: none !important }
+h1, h2, h3 { font-family: Cinzel, Georgia, serif; color: var(--cream); line-height: 1.1; margin: 0 }
+h2 { font-size: clamp(28px, 4vw, 42px); text-wrap: balance }
+a { color: var(--gold) }
+button, .get { font: inherit; cursor: pointer }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px }
+
+.hero { min-height: min(92vh, 56vw + 120px); display: flex; flex-direction: column; background: linear-gradient(#150e0a99, transparent 22%, transparent 55%, var(--deep)), url(img/portada.webp) center / cover }
+nav { display: flex; justify-content: flex-end; align-items: center; gap: 4px; padding: 10px max(4vw, 12px) }
+nav a, nav button { color: var(--cream); background: none; border: 0; min-height: 44px; padding: 10px 12px; text-decoration: none }
+nav a:hover, nav button:hover { text-decoration: underline }
+.title { margin: auto; padding: 0 16px 36px; text-align: center }
+.title img { display: block; margin: auto; height: auto; width: clamp(190px, 23vw, 330px); filter: drop-shadow(0 6px 16px #150e0a99) }
+.title p { max-width: 34ch; margin: 14px auto 18px; font-size: 21px; line-height: 1.35; color: #fff; text-shadow: 0 1px 3px var(--deep), 0 0 18px var(--deep), 0 0 18px var(--deep) }
+.get { display: inline-block; padding: 14px 26px; background: var(--gold); color: var(--deep); font-weight: 700; font-size: 19px; text-decoration: none; border: 2px solid var(--deep); box-shadow: 0 0 0 2px var(--gold) }
+.get:hover { background: var(--cream) }
+
+section { padding: clamp(36px, 6vw, 72px) max(5vw, 16px) }
+section > * { max-width: 960px; margin-inline: auto }
+.about { background: var(--deep); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 48px; padding-inline: max(5vw, 16px, (100% - 960px) / 2) }
+.about > * { margin: 0 }
+.about h2 { grid-column: 1 / -1 }
+
+.sample { background: var(--clay); color: #fff; padding: 10px 14px; margin-block: 16px 0; background: #9c3f1e }
+.filter { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 20px }
+.filter button, #more, #profile button { min-height: 44px; padding: 8px 16px; background: var(--raised); color: var(--text); border: 1px solid var(--bronze) }
+.filter button:hover, #more:hover, #profile button:hover { border-color: var(--gold) }
+.filter [aria-pressed=true] { background: var(--turquoise); color: #fff; border-color: var(--gold) }
+table { width: 100%; border-collapse: collapse }
+th { text-align: start; font-weight: 600; color: var(--cream); padding: 8px 10px; border-bottom: 2px solid var(--gold) }
+td { padding: 10px; border-bottom: 1px solid var(--raised); font-variant-numeric: tabular-nums }
+th:nth-child(n+3), td:nth-child(n+3) { text-align: end }
+td:first-child { width: 5.5em; font: 700 20px Cinzel, Georgia, serif; color: var(--gold) }
+td a { color: var(--cream); font-weight: 600; font-size: 18px; text-decoration: none; overflow-wrap: anywhere }
+td a:hover { text-decoration: underline }
+td small { display: block; color: #bba98d; font-size: 15px }
+#more { display: block; margin-top: 18px }
+.how { margin-top: 22px }
+
+#profile { background: var(--deep); border: 2px solid var(--gold); padding: 20px; margin-block: 0 24px }
+#profile h3 { font-size: 28px; overflow-wrap: anywhere }
+#profile dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 14px; margin: 16px 0 }
+#profile dt { font-size: 15px; color: #bba98d }
+#profile dd { margin: 0; font: 700 25px Cinzel, Georgia, serif; color: var(--gold) }
+
+#noticias { background: var(--deep); color: #fff }
+#feed { list-style: none; padding: 0; margin-block: 18px 0; columns: 2 320px; column-gap: 48px }
+#feed li { break-inside: avoid; padding: 10px 0; border-bottom: 1px solid #ffffff40; overflow-wrap: anywhere }
+#feed a { color: #fff; font-weight: 700 }
+#feed time { display: block; font-size: 15px; color: #d5ebe7 }
+footer { background: var(--deep); padding: 28px max(5vw, 16px) }
+footer a { display: inline-block; padding: 10px 0 }
+.text { background: var(--hide) }
+.text > * { max-width: 70ch }
+.text h2 { font-size: 24px; margin-top: 32px }
+.text h1 { font-size: clamp(30px, 5vw, 42px) }
+
+@media (max-width: 700px) {
+	.hero { min-height: 88vh; background-position: center, 24% center }
+	.about { grid-template-columns: 1fr }
+	td:first-child { width: 4em }
+	th, td { padding-inline: 5px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+
+.show { display: grid; grid-template-columns: minmax(0, 380fr) minmax(0, 780fr); gap: 20px; padding-inline: max(5vw, 16px, (100% - 1180px) / 2) }
+.show > * { margin: 0; max-width: none }
+.show h2 { grid-column: 1 / -1 }
+.show video { width: 100%; height: auto; display: block; background: var(--deep); border: 2px solid var(--bronze) }
+.show ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-content: space-between }
+.show a, .show img { display: block; width: 100%; height: auto }
+.show img { aspect-ratio: 16 / 9; object-fit: cover }
+.show a:hover img { filter: brightness(1.12) }
+.start { background: var(--turquoise); color: #fff }
+.start ol { padding: 0; margin-block: 24px; list-style: none; counter-reset: n; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px }
+.start li { counter-increment: n; font-size: 18px }
+.start li::before { content: counter(n); display: block; font: 700 44px/1.1 Cinzel, Georgia, serif; color: var(--cream) }
+.start p { margin-block: 0 16px }
+.start .get { display: block; width: fit-content; margin: 8px 0 0 max(0px, (100% - 960px) / 2) }
+@media (max-width: 700px) {
+	.show { grid-template-columns: 1fr }
+	.show video { width: min(100%, 300px); margin-inline: auto }
+}
+@media (max-width: 420px) { nav a, nav button { padding-inline: 8px; font-size: 16px } }
