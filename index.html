@@ -21,7 +21,8 @@
 <header class="hero">
 	<nav>
 		<a href="#juego" data-t="game">El juego</a>
-		<a href="#empezar" data-t="startNav">Cómo empezar</a>
+		<a class="guide" href="guia.html" data-t="guide">Guía</a>
+		<a href="#pronto" data-t="soonNav">Lo que viene</a>
 		<a class="live" href="#ranking" data-t="ranking">Ranking</a>
 		<a class="live" href="#noticias" data-t="news">Noticias</a>
 		<button id="lang" type="button" lang="en">English</button>
@@ -35,8 +36,16 @@
 <main>
 	<section class="about" id="juego">
 		<h2 data-t="aboutTitle">Tu aldea, tus portales, tu leyenda</h2>
-		<p data-t="about1">Elige una de las cinco clases y sube hasta el nivel 500. Tu clase evoluciona dos veces y, al llegar arriba, puedes hacer un reset y empezar de nuevo más fuerte.</p>
+		<p data-t="about1">Elige una de las tres clases y sube hasta el nivel 500. Tu clase evoluciona dos veces y, al llegar arriba, puedes hacer un reset y empezar de nuevo más fuerte.</p>
 		<p data-t="about2">Fuera, un mundo que se mina y se construye; dentro de los portales, mazmorras con su jefe. La edición gratuita se juega en solitario o con quien esté en tu misma red.</p>
+	</section>
+	<section class="classes">
+		<h2 data-t="classTitle">Elige cómo luchar</h2>
+		<ul>
+			<li><img src="img/caballero.webp" alt="" width="235" height="313" loading="lazy"><h3 data-t="k1">Caballero de Guerra</h3><p data-t="k1t">Cuerpo a cuerpo. Aguanta los golpes y protege al grupo. La opción más sencilla para empezar.</p></li>
+			<li><img src="img/arcanista.webp" alt="" width="235" height="313" loading="lazy"><h3 data-t="k2">Arcanista</h3><p data-t="k2t">Magia a distancia. Golpea a muchos enemigos a la vez, pero resiste poco.</p></li>
+			<li><img src="img/centinela.webp" alt="" width="235" height="313" loading="lazy"><h3 data-t="k3">Centinela</h3><p data-t="k3t">Arco y apoyo. Hace golpes críticos desde lejos y cura.</p></li>
+		</ul>
 	</section>
 	<section class="show">
 		<h2 data-t="showTitle">Así se ve</h2>
@@ -60,6 +69,34 @@
 		<p data-t="warn">Es un juego independiente y aún no lleva firma de Microsoft, así que Windows puede avisar al abrirlo la primera vez. Descárgalo solo desde esta página. Si confías en él, pulsa «Más información» y «Ejecutar de todas formas».</p>
 		<p data-t="lan">Para jugar en compañía con la edición gratuita, todos tenéis que estar en la misma red, por ejemplo el wifi de casa.</p>
 		<a class="get" href="https://github.com/carlosgutierrezuy/valoria-land-descargas/releases/download/gratis/ValoriaLand.zip" data-t="download">Descargar gratis para Windows</a>
+	</section>
+	<section class="tour">
+		<h2 data-t="tourTitle">Qué puedes hacer en Valoria</h2>
+		<dl>
+			<div><dt data-t="t1">Cruzar 11 mazmorras</dt><dd data-t="t1d">Del nivel 1 al 420, cada una con sus enemigos. Los jefes avisan de sus golpes: esquiva a tiempo.</dd></div>
+			<div><dt data-t="t2">Abrir portales de grupo</dt><dd data-t="t2d">Uno para tres jugadores y dos para cinco, cada uno desde su ordenador y en la misma red.</dd></div>
+			<div><dt data-t="t3">Hacer crecer tu casa</dt><dd data-t="t3d">Mina, fabrica y construye. Decora con trofeos y cuadros de las misiones que completes.</dd></div>
+			<div><dt data-t="t4">Encontrarte en la plaza</dt><dd data-t="t4d">Desde el nivel 15, una isla para hasta 16 jugadores con trueques, tablón de avisos y arena de duelos.</dd></div>
+		</dl>
+		<a class="get guide" href="guia.html" data-t="guideLong">Leer la guía y los comandos</a>
+	</section>
+	<section class="soon" id="pronto">
+		<h2 data-t="soonTitle">Lo que viene</h2>
+		<p data-t="soonLead">Estamos trabajando en esto. Aún no está en la versión que se descarga aquí, y puede cambiar.</p>
+		<dl>
+			<div><dt data-t="s1">Jugar por internet con Steam</dt><dd data-t="s1d">Una edición para Steam con la que visitar el mundo de tus amigos y entrar juntos en los portales sin estar en la misma red.</dd></div>
+			<div><dt data-t="s2">Tu partida en la nube con Google</dt><dd data-t="s2d">Entrarás con tu cuenta de Google, si quieres, para guardar tus personajes y seguir en otro ordenador. Será voluntario.</dd></div>
+			<div><dt data-t="s3">Ranking global</dt><dd data-t="s3d">Una tabla con los personajes más avanzados, aquí en la web y dentro del juego. Solo saldrá quien quiera participar.</dd></div>
+		</dl>
+	</section>
+	<section class="faq">
+		<h2 data-t="faqTitle">Preguntas frecuentes</h2>
+		<details><summary data-t="q1">¿Tengo que pagar o registrarme?</summary><p data-t="a1">No. La edición gratuita se descarga y se juega sin cuenta.</p></details>
+		<details><summary data-t="q2">¿Puedo jugar por internet con mis amigos?</summary><p data-t="a2">Todavía no con la edición gratuita: tenéis que estar en la misma red. El juego por internet llegará con la edición de Steam.</p></details>
+		<details><summary data-t="q3">¿Funciona en Mac, Linux o móvil?</summary><p data-t="a3">Por ahora solo en Windows de 64 bits.</p></details>
+		<details><summary data-t="q4">¿Qué ordenador necesito?</summary><p data-t="a4">Aún no hemos medido unos requisitos mínimos. Si te va lento, baja la calidad gráfica en Ajustes.</p></details>
+		<details><summary data-t="q5">¿Dónde se guarda mi partida?</summary><p data-t="a5">En tu ordenador, fuera de la carpeta del juego. Por eso puedes actualizarlo sin perder tus personajes.</p></details>
+		<details><summary data-t="q6">¿Se puede jugar con mando y en inglés?</summary><p data-t="a6">Sí a las dos cosas. El idioma se cambia en la pantalla de inicio.</p></details>
 	</section>
 	<section id="ranking" class="live">
 		<h2 data-t="rankingTitle">Ranking global</h2>

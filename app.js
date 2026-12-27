@@ -10,14 +10,30 @@
 	// El español de la página está en el HTML; aquí va su inglés y lo que se escribe desde el código.
 	const EN = {
 		ranking: "Ranking", news: "News", lead: "Build your village, step through the portals and challenge what waits inside.",
-		game: "The game", startNav: "How to start", showTitle: "See it in action", startTitle: "Start in three steps",
+		game: "The game", showTitle: "See it in action", startTitle: "Start in three steps",
 		step1: "Download the ZIP file. It is 56 MB and needs no sign-up.", step2: "Extract all of it into a folder: right-click, “Extract All”.",
 		step3: "Open ValoriaLand.exe and create your character. New versions arrive from inside the game.",
 		warn: "This is an independent game that is not signed with Microsoft yet, so Windows may warn you the first time you open it. Download it only from this page. If you trust it, press “More info” and “Run anyway”.",
 		lan: "To play together with the free edition, everyone must be on the same network, such as your home wifi.", cookies: "This website uses no cookies or analytics.",
 		download: "Download free for Windows", aboutTitle: "Your village, your portals, your legend",
-		about1: "Choose one of five classes and climb to level 500. Your class evolves twice and, once at the top, you can reset and start again stronger.",
+		about1: "Choose one of three classes and climb to level 500. Your class evolves twice and, once at the top, you can reset and start again stronger.",
 		about2: "Outside, a world to mine and build; inside the portals, dungeons with their own boss. The free edition is played solo or with anyone on your own network.",
+		guide: "Guide", soonNav: "Coming next", classTitle: "Choose how you fight", k1: "War Knight", k1t: "Melee. Takes the hits and protects the group. The simplest choice to start with.",
+		k2: "Arcanist", k2t: "Ranged magic. Hits many enemies at once, but is fragile.", k3: "Sentinel", k3t: "Bow and support. Lands critical hits from afar and heals.",
+		tourTitle: "What you can do in Valoria", t1: "Clear 11 dungeons", t1d: "From level 1 to 420, each with its own enemies. Bosses warn you before they strike: dodge in time.",
+		t2: "Open group portals", t2d: "One for three players and two for five, each on their own computer and on the same network.",
+		t3: "Grow your home", t3d: "Mine, craft and build. Decorate with trophies and paintings from the quests you complete.",
+		t4: "Meet in the plaza", t4d: "From level 15, an island for up to 16 players with trading, a notice board and a duel arena.",
+		guideLong: "Read the guide and commands", soonTitle: "Coming next", soonLead: "We are working on this. It is not in the version you download here yet, and it may change.",
+		s1: "Online play with Steam", s1d: "A Steam edition that lets you visit your friends' worlds and enter portals together without being on the same network.",
+		s2: "Your save in the cloud with Google", s2d: "You will be able to sign in with your Google account to store your characters and continue on another computer. It will be optional.",
+		s3: "Global ranking", s3d: "A table of the most advanced characters, here on the website and inside the game. Only those who choose to take part will appear.",
+		faqTitle: "Frequently asked questions", q1: "Do I have to pay or sign up?", a1: "No. The free edition is downloaded and played without an account.",
+		q2: "Can I play online with my friends?", a2: "Not with the free edition yet: you must be on the same network. Online play will come with the Steam edition.",
+		q3: "Does it work on Mac, Linux or mobile?", a3: "For now, only on 64-bit Windows.",
+		q4: "What computer do I need?", a4: "We have not measured minimum requirements yet. If it runs slowly, lower the graphics quality in Settings.",
+		q5: "Where is my save stored?", a5: "On your computer, outside the game folder. That is why you can update without losing your characters.",
+		q6: "Can I play with a controller and in English?", a6: "Yes to both. You can change the language on the start screen.",
 		rankingTitle: "Global ranking", sample: "These are sample characters: the ranking is not running yet.", place: "Place", character: "Character", level: "Level", resets: "Resets", more: "Show more",
 		how: "To appear here: in the game, open “My lobby”, go to “Global ranking” and press “Take part”. It is voluntary.", newsTitle: "Latest feats", privacy: "Privacy",
 	};
@@ -79,6 +95,7 @@
 	function paint() {
 		document.documentElement.lang = lang;
 		for (const e of document.querySelectorAll("[data-t]")) e.textContent = (lang === "es" ? spanish : EN)[e.dataset.t];
+		for (const e of document.querySelectorAll(".guide")) e.href = lang === "es" ? "guia.html" : "guide.html";
 		$("lang").textContent = lang === "es" ? "English" : "Español";
 		$("lang").lang = lang === "es" ? "en" : "es";
 		$("filter").setAttribute("aria-label", say().classes);
