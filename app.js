@@ -15,7 +15,7 @@
 		step3: "Open ValoriaLand.exe and create your character. New versions arrive from inside the game.",
 		warn: "This is an independent game that is not signed with Microsoft yet, so Windows may warn you the first time you open it. Download it only from this page. If you trust it, press “More info” and “Run anyway”.",
 		lan: "To play together with the free edition, everyone must be on the same network, such as your home wifi.", cookies: "This website uses no cookies or analytics.",
-		download: "Download free for Windows", itch: "Also on itch.io", aboutTitle: "Your village, your portals, your legend",
+		download: "Download free for Windows", itch: "Also on itch.io", discord: "Join our Discord", aboutTitle: "Your village, your portals, your legend",
 		about1: "Choose one of three classes and climb to level 500. Your class evolves twice and, once at the top, you can reset and start again stronger.",
 		about2: "Outside, a world to mine and build; inside the portals, dungeons with their own boss. The free edition is played solo or with anyone on your own network.",
 		guide: "Guide", soonNav: "Coming next", classTitle: "Choose how you fight", k1: "War Knight", k1t: "Melee. Takes the hits and protects the group. The simplest choice to start with.",
