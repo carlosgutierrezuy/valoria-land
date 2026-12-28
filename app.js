@@ -10,17 +10,16 @@
 	// El español de la página está en el HTML; aquí va su inglés y lo que se escribe desde el código.
 	const EN = {
 		ranking: "Ranking", news: "News", lead: "Build your village, step through the portals and challenge what waits inside.",
-		game: "The game", showTitle: "See it in action", startTitle: "Start in three steps",
+		showTitle: "See it in action", startTitle: "Start in three steps",
 		step1: "Download the ZIP file. It is under 60 MB and needs no sign-up.", step2: "Extract all of it into a folder: right-click, “Extract All”.",
 		step3: "Open ValoriaLand.exe (on Linux, ValoriaLand.x86_64) and create your character. New versions arrive from inside the game.",
 		warn: "This is an independent game that is not signed with Microsoft yet, so Windows may warn you the first time you open it. Download it only from this page. If you trust it, press “More info” and “Run anyway”.",
 		lan: "To play together with the free edition, everyone must be on the same network, such as your home wifi.", cookies: "This website uses no cookies or analytics.",
-		download: "Download free for Windows", itch: "Also on itch.io", discord: "Join our Discord", downloadLinux: "Download free for Linux", aboutTitle: "Your village, your portals, your legend",
+		download: "Download free for Windows", downloadLinux: "Download free for Linux",
 		about1: "Choose one of three classes and climb to level 500. Your class evolves twice and, once at the top, you can reset and start again stronger.",
 		about2: "Outside, a world to mine and build; inside the portals, dungeons with their own boss. The free edition is played solo or with anyone on your own network.",
 		guide: "Guide", soonNav: "Coming next", classTitle: "Choose how you fight", k1: "War Knight", k1t: "Melee. Takes the hits and protects the group. The simplest choice to start with.",
 		k2: "Arcanist", k2t: "Ranged magic. Hits many enemies at once, but is fragile.", k3: "Sentinel", k3t: "Bow and support. Lands critical hits from afar and heals.",
-		tourTitle: "What you can do in Valoria", t1: "Clear 11 dungeons", t1d: "From level 1 to 420, each with its own enemies. Bosses warn you before they strike: dodge in time.",
 		t2: "Open group portals", t2d: "One for three players and two for five, each on their own computer and on the same network.",
 		t3: "Grow your home", t3d: "Mine, craft and build. Decorate with trophies and paintings from the quests you complete.",
 		t4: "Meet in the plaza", t4d: "From level 15, an island for up to 16 players with trading, a notice board and a duel arena.",
@@ -36,6 +35,7 @@
 		q6: "Can I play with a controller and in English?", a6: "Yes to both. You can change the language on the start screen.",
 		rankingTitle: "Global ranking", sample: "These are sample characters: the ranking is not running yet.", place: "Place", character: "Character", level: "Level", resets: "Resets", more: "Show more",
 		how: "To appear here: in the game, open “My lobby”, go to “Global ranking” and press “Take part”. It is voluntary.", newsTitle: "Latest feats", privacy: "Privacy",
+		skip: "Skip to content", portals: "Portals", classesNav: "Classes", social: "Social", getNav: "Download", gatesTitle: "Eleven portals. How far will you get?", worldTitle: "On the other side, your village", socialTitle: "Follow the adventure", socialLead: "Videos, screenshots and news of every version. On Discord you can tell us what breaks and what you would like to see.", n_discord: "Talk to us", n_itch: "Game page", credit: "Skill emblems:", tajo_poderoso: "Mighty Slash", grito_guerra: "War Cry", torbellino: "Whirlwind", embestida: "Charge", bola_fuego: "Fireball", escudo_hielo: "Ice Shield", cadena_rayos: "Chain Lightning", meteoro: "Meteor", disparo_multiple: "Multishot", bendicion: "Natural Healing", flecha_perforante: "Piercing Arrow", lluvia_flechas: "Rain of Arrows",
 	};
 	const SAY = {
 		es: { all: "Todas", classes: "Clase", loading: "Cargando…", empty: "Todavía no hay nadie. Puedes ser la primera persona.", noNews: "Todavía no hay noticias.", fail: "No se pudo cargar. Prueba de nuevo dentro de un rato.", missing: "Este personaje no sale en público.", close: "Cerrar ficha", evolutions: "Evoluciones", bosses: "Jefes", played: "Horas jugadas",
@@ -120,6 +120,7 @@
 		}));
 		$("feedState").textContent = feedSay ? say()[feedSay] : "";
 		paintProfile();
+		document.dispatchEvent(new Event("idioma"));  // lo escucha escena.js
 	}
 
 	function paintProfile() {
