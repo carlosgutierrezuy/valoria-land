@@ -218,41 +218,6 @@ td small { display: block; color: #bba98d; font-size: 15px }
 .text h1 { font-size: clamp(30px, 5vw, 42px) }
 
 
-.doc header { background: linear-gradient(#150e0acc, #150e0a99), url(img/portada.webp) center 60% / cover; padding: 20px max(5vw, 16px) 40px }
-.doc header > *, .doc section > * { max-width: 960px; margin-inline: auto }
-.doc header p { max-width: 960px; color: #fff; font-size: 19px }
-.doc header p:first-child { display: flex; justify-content: space-between; gap: 16px; font-size: 17px; margin-bottom: 40px }
-.doc header p:first-child a { color: var(--cream); padding: 10px 0 }
-.doc h1 { font-size: clamp(32px, 5vw, 48px) }
-.toc { justify-content: flex-start; flex-wrap: wrap; background: var(--deep); padding-inline: max(5vw - 12px, 4px, (100% - 960px) / 2 - 12px) }
-.doc section { padding-block: 40px }
-.doc section:nth-child(even) { background: #1d140e }
-.doc h3 { font-size: 23px; margin-block: 30px 10px }
-.doc h4 { font-size: 18px; margin-block: 22px 6px; color: var(--gold) }
-.doc li { margin-block: 6px }
-.doc .steps { padding: 0; list-style: none; counter-reset: n }
-.doc .steps li { counter-increment: n; position: relative; padding-left: 48px; margin-block: 14px }
-.doc .steps li::before { content: counter(n); position: absolute; left: 0; top: -4px; font: 700 30px/1.2 Cinzel, Georgia, serif; color: var(--gold) }
-.doc .steps b { color: var(--cream) }
-kbd { font: 600 .88em "Segoe UI", system-ui, sans-serif; background: var(--raised); color: var(--cream); border: 1px solid var(--bronze); border-bottom-width: 3px; padding: 1px 7px; white-space: nowrap }
-code { font: .95em Consolas, monospace; color: var(--cream); background: var(--deep); padding: 1px 5px; white-space: nowrap }
-.note { background: var(--turquoise); color: #fff; padding: 14px 18px }
-.scroll { overflow-x: auto; margin-block: 12px }
-.doc td, .doc th { text-align: start; vertical-align: top }
-.doc td:first-child { width: auto; font: inherit; color: inherit }
-.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px }
-.cols.two { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-.cols dl { margin: 0 }
-.cols dl div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--raised) }
-.cols dd { margin: 0 }
-nav.toc { display: flex; align-items: center; gap: 4px }
-.toc a { color: var(--cream); min-height: 44px; padding: 10px 12px; text-decoration: none }
-.toc a:hover { text-decoration: underline }
-.doc section > *, .doc header > * { max-width: 960px; margin-inline: auto }
-.doc section { padding-inline: max(5vw, 16px) }
-.doc h2 { font-size: clamp(28px, 4vw, 42px) }
-.doc .toc { padding-block: 10px }
-
 @media (max-width: 1000px) {
 	.wide { display: none }
 	.social ul { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)) }
@@ -272,7 +237,7 @@ nav.toc { display: flex; align-items: center; gap: 4px }
 	.who .level, .who .tale { margin-inline: auto }
 	.heroes { grid-template-columns: 1fr; gap: 84px }
 	.heroes > li > img { height: 340px }
-	.world, .show, .faq, .start ol, .soon dl, .cols, .cols.two { grid-template-columns: 1fr }
+	.world, .show, .faq, .start ol, .soon dl { grid-template-columns: 1fr }
 	.world > img { min-height: 0; aspect-ratio: 16 / 10 }
 	.show video { width: min(100%, 320px); margin-inline: auto }
 	.start li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; align-items: center }

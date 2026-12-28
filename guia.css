@@ -1,0 +1,193 @@
+/* Guía (guia.html y guide.html). Colores, letras, placas y héroes vienen de style.css. */
+html { scroll-padding-top: 68px }
+.doc .bar { position: absolute; background: none }
+.doc .bar .brand { margin-right: auto }
+
+/* Entrada: los héroes acaban de salir del portal en el que se mete la portada. */
+.doc header { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 20px 40px; align-items: center; min-height: min(640px, 88svh); padding: 84px var(--side) 0; background: radial-gradient(60% 80% at 74% 52%, color-mix(in oklab, var(--night), #8f5bff 42%), transparent), var(--night) }
+.say { padding-bottom: 60px }
+.say h1 { font-size: clamp(40px, 5.6vw, 76px); text-wrap: balance }
+.say > p:not(.gets) { max-width: 34ch; margin: 18px 0 28px; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.4; color: #efe6ff }
+.arch canvas { --c: #b18aff; left: 20%; top: 14%; width: 60%; height: 73.5%; image-rendering: pixelated }
+.arch > img:not(.boss) { inset: 0; width: 100%; height: 100% }
+.party { position: relative; align-self: end; height: min(540px, 74svh, 48vw) }
+.party .arch { position: absolute; left: 50%; bottom: 3%; height: 97%; width: auto; translate: -50% }
+.party > img { position: absolute; bottom: -7%; width: auto; max-width: none; filter: drop-shadow(0 10px 0 #0000003d) }
+.party .caballero { height: 74%; left: 50%; translate: -50%; z-index: 1 }
+.party .arcanista { height: 66%; left: 7%; bottom: 0 }
+.party .centinela { height: 66%; right: 7%; bottom: 0 }
+
+/* Índice: se queda arriba y su hilo de oro se llena al avanzar. */
+.toc { position: sticky; top: 0; z-index: 4; display: flex; overflow-x: auto; scrollbar-width: none; background: linear-gradient(var(--gold), var(--gold)) 0 100% / 0 4px no-repeat, var(--deep); padding-inline: max(8px, var(--side) - 11px) }
+.toc a { flex: none; padding: 14px 11px 16px; color: var(--cream); font-size: 17px; font-weight: 600; text-decoration: none; white-space: nowrap }
+.toc a:first-child { margin-left: auto }
+.toc a:last-child { margin-right: auto }
+.toc a:hover, .toc [aria-current] { color: var(--gold) }
+.toc a:focus-visible { outline-offset: -4px }
+
+.doc main > section { position: relative; border-top: 36px solid; border-image: url(img/cenefa.png) 36 0 0 0 / 36px 0 0 0 / 0 round; padding-block: clamp(48px, 6vw, 84px) }
+.doc section > p, .doc section > ul:not(.heroes), .doc section > ol:not(.steps, .path) { max-width: 70ch }
+.doc h2 + p, .first { font-size: 20px }
+.first { margin-top: 20px }
+.cols > p, .first p, .first ol { margin: 0 0 16px }
+.nb { white-space: nowrap }
+.doc h3 { font-size: 27px; margin-block: 0 14px }
+.doc h4 { font-size: 20px; color: var(--gold); margin-block: 24px 6px }
+.doc section > h3 { margin-top: 48px }
+.doc li { margin-block: 7px }
+.doc li::marker { color: var(--gold); font-weight: 700 }
+
+kbd { display: inline-block; min-width: 1.9em; padding: 0 .5em 1px; text-align: center; font: 700 .88em/1.5 "Source Sans 3", "Segoe UI", sans-serif; white-space: nowrap; color: var(--deep); background: var(--cream); box-shadow: inset 0 -3px #b59a5c }
+code { font: 600 .92em Consolas, monospace; color: var(--cream); background: #0000005c; padding: 2px 7px; overflow-wrap: anywhere }
+.note { position: relative; isolation: isolate; width: fit-content; max-width: 74ch; margin: 30px 0 0; padding: 18px 26px; color: var(--cream); font-size: 19px }
+.note::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--deep); clip-path: var(--cut) }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(32px, 6vw, 88px); margin-top: 48px }
+
+.steps { list-style: none; padding: 0; margin: 34px 0 0; counter-reset: n; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(32px, 5vw, 72px) }
+.doc .steps li { counter-increment: n; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 18px; align-items: start; margin: 0 }
+.steps li::before { content: counter(n); display: grid; place-items: center; height: 56px; background: var(--gold); color: var(--deep); font: 800 24px Cinzel, Georgia, serif; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%) }
+.steps li b:first-child { display: block; font: 700 21px/1.3 Cinzel, Georgia, serif; color: var(--cream) }
+
+.terms { margin: 0 }
+.terms > div { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 4px 16px; padding: 10px 0; border-bottom: 1px solid #ffffff2e }
+.terms dt { font-weight: 700; color: var(--cream) }
+.terms dd { margin: 0 }
+.terms.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 36px }
+.terms.three > div { display: block; padding: 0; border: 0 }
+.terms.three dt { font: 700 21px Cinzel, Georgia, serif }
+.terms.long > div { grid-template-columns: 1fr }
+.terms.orders { margin-top: 44px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(32px, 6vw, 88px) }
+.terms.orders > div { grid-template-columns: 190px minmax(0, 1fr); align-content: start; padding: 14px 0 }
+.terms.orders dt code { font-size: 18px; color: var(--gold) }
+
+#inicio { background: var(--turquoise); color: #fff }
+
+#controles { background: var(--deep) }
+.keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(28px, 4vw, 60px); margin-top: 40px }
+.keys dl { margin: 0 }
+.keys dl div { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 14px; align-items: center; min-height: 52px; padding: 6px 0 }
+.keys dt { color: #a8967c; white-space: nowrap }
+.keys kbd { font-size: 17px; line-height: 32px; min-width: 32px; padding-bottom: 3px }
+.keys dt kbd + kbd { margin-left: -1px }
+.keys dd { margin: 0; line-height: 1.3 }
+
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 20px 48px; margin-top: 64px }
+.split ul { margin: 0; padding-left: 1.1em }
+
+#portales { background: radial-gradient(60% 40% at 50% 45%, color-mix(in oklab, var(--night), #8f5bff 30%), transparent), var(--night); color: #efe6ff }
+.path { list-style: none; padding: 0; margin: 52px 0 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 44px 26px }
+.doc .path li { --c: #b18aff; grid-column: span 3; margin: 0; text-align: center }
+.doc .path li:nth-child(n+9) { grid-column: span 4 }
+.path .arch { width: min(100%, 230px) }
+.path li:nth-child(n+9) .arch { width: min(100%, 300px) }
+.path canvas { --c: inherit }
+.path .boss { left: 50%; bottom: 0; width: auto; height: auto; max-width: 88%; max-height: 80%; translate: -50%; transform-origin: 50% 70% }
+.path p { margin: 0 }
+.path .level { width: fit-content; margin: 16px auto 0; padding: 2px 16px 3px; background: var(--c); color: var(--deep); font-weight: 700; clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 50%, calc(100% - 7px) 100%, 7px 100%, 0 50%) }
+.doc .path h4 { margin: 10px 0 2px; font-size: 22px; color: var(--cream); text-wrap: balance }
+.doc .path .g-guardian { --c: #b18aff }
+.doc .path .g-laberinto { --c: #ffcf5c }
+.doc .path .g-cripta { --c: #8fe0c8 }
+.doc .path .g-magma { --c: #ff7a3d }
+.doc .path .g-colmena { --c: #a6d84a }
+.doc .path .g-santuario { --c: #7fe08a }
+.doc .path .g-boveda { --c: #8fd8ff }
+.doc .path .g-fundicion { --c: #ff6a3a }
+.doc .path .g-ciudadela { --c: #6ab8ff }
+.doc .path .g-observatorio { --c: #8f9cff }
+.doc .path .g-eclipse { --c: #b06cff }
+.doc td, .doc th { text-align: start; padding-inline: 0 12px }
+.doc td { border-color: #ffffff2e }
+.doc td:first-child { width: auto; font: inherit; color: inherit }
+
+#red { background: #7e3418; color: #fff }
+.plates > div { position: relative; isolation: isolate; padding: 28px 32px }
+.plates > div::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #4d1d0c; clip-path: var(--cut) }
+.plates ol { margin: 0; padding-left: 1.2em }
+.plates { margin-block: 32px }
+#red code, #red a { color: #fff }
+
+#comandos { background: var(--deep) }
+#comandos code { background: var(--raised) }
+#comandos .note::before { background: var(--raised) }
+#comandos .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 36px }
+
+/* Talentos: se elige clase y la placa toma su color. */
+.pick { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 52px }
+.pick button { min-height: 52px; padding: 12px 28px 13px; border: 0; color: var(--cream); background: var(--raised); font: 700 19px Cinzel, Georgia, serif; clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%, 0 10px) }
+.pick button:hover { color: var(--gold) }
+.pick button:focus-visible { outline-offset: -5px }
+.pick [aria-pressed=true], .pick [aria-pressed=true]:hover { background: var(--bg); color: #fff }
+.build { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 20px 52px; align-items: end; padding: 40px 48px 0; color: #fff; background: var(--bg) }
+.build + .build { margin-top: 24px }
+.pick + .builds .build { margin: 0 }
+.pick button, .build { --bg: #8a3517 }
+.pick .arcanista, .build.arcanista { --bg: #47307f }
+.pick .centinela, .build.centinela { --bg: #2d5b33 }
+.build > img { display: block; width: auto; height: auto; max-height: 540px; margin: 0 auto; filter: drop-shadow(0 10px 0 #0000002e) }
+.build > div { align-self: start; padding-bottom: 42px }
+.build h3 { font-size: 34px }
+.branches, .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px }
+.doc .build h4 { margin: 0 0 8px; color: var(--cream) }
+.branches ol { list-style: none; margin: 0; padding: 0 0 0 20px; border-left: 4px solid #ffffff59 }
+.doc .branches li { position: relative; margin: 0 }
+.doc .branches li + li { margin-top: 18px }
+.branches li::before { content: ""; position: absolute; left: -31px; top: 5px; width: 18px; height: 18px; background: var(--gold); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%) }
+.branches span { display: block; font-size: 16px }
+.build b { font-size: 20px; color: var(--cream) }
+.branches b, .forms b { display: block }
+.need { margin: 30px 0 12px; font-weight: 700 }
+.forms { list-style: none; padding: 0; margin: 0 }
+.doc .forms li { margin: 0; padding: 14px 18px 16px; background: #00000038 }
+.build code { display: inline-block; margin-top: 6px }
+
+#resets { background: var(--gold); color: var(--deep) }
+#resets h2 { color: var(--deep) }
+#resets ul { margin: 26px 0 0; padding: 0; max-width: none; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 60px; font-size: 21px; font-weight: 500 }
+#resets kbd { background: var(--deep); color: var(--cream); box-shadow: none }
+
+#ayuda { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 20px 60px; align-items: start }
+.asks h3 { margin-top: 44px }
+.asks details { border-bottom: 2px solid var(--raised) }
+.asks summary { cursor: pointer; padding: 14px 0; font-weight: 700; font-size: 20px; color: var(--cream) }
+.asks summary::marker { color: var(--gold) }
+.asks details p { margin: 0 0 18px; max-width: 64ch }
+
+@media (prefers-reduced-motion: no-preference) {
+	.party > img { animation: arrive .7s cubic-bezier(.2, .9, .25, 1) backwards }
+	.party .arcanista { animation-delay: .15s }
+	.party .centinela { animation-delay: .3s }
+	@supports (animation-timeline: scroll()) {
+		.toc { animation: thread linear both; animation-timeline: scroll(root) }
+		.path .boss { animation: emerge linear both; animation-timeline: view(); animation-range: entry 30% cover 38% }
+	}
+}
+@keyframes arrive { from { opacity: 0; transform: translateY(-12%) scale(.5) } }
+@keyframes thread { to { background-size: 100% 4px, auto } }
+@keyframes emerge { from { opacity: 0; transform: translateY(-14%) scale(.5) } 40% { opacity: 1 } }
+
+@media (max-width: 1000px) {
+	.keys { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+	.build { grid-template-columns: minmax(0, 180px) minmax(0, 1fr); padding-inline: 28px; gap: 28px }
+	.terms.orders { grid-template-columns: 1fr }
+}
+@media (max-width: 760px) {
+	.doc header { grid-template-columns: 1fr; padding-top: 88px; min-height: 0 }
+	.say { padding-bottom: 0 }
+	.party { height: 88vw; max-height: 420px }
+	.steps, #comandos .steps, .cols, .keys, .split, .terms.three, #resets ul, #ayuda { grid-template-columns: 1fr }
+	.terms.three { gap: 14px }
+	.doc .path li, .doc .path li:nth-child(n+9) { grid-column: span 6 }
+	.doc .path li:last-child { grid-column: 1 / -1 }
+	.path { gap: 34px 14px }
+	.doc .path h4 { font-size: 19px }
+	.plates > div { padding: 24px 22px }
+	.terms.orders > div { grid-template-columns: 1fr }
+	.pick { gap: 6px }
+	.pick button { flex: 1 1 auto; padding-inline: 14px; font-size: 17px }
+	.build { grid-template-columns: 1fr; padding: 28px 22px 0 }
+	.build > img { max-height: 260px; order: 1 }
+	.build > div { padding-bottom: 0 }
+	.branches, .forms { grid-template-columns: 1fr; gap: 24px }
+	.forms { gap: 10px }
+}
