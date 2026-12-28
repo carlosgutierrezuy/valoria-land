@@ -1,0 +1,107 @@
+/* Sala de exposición. Colores, letras, placas y barra vienen de style.css. */
+.sala main > section, .sala > footer { position: relative; border-top: 36px solid; border-image: url(img/cenefa.png) 36 0 0 0 / 36px 0 0 0 / 0 round }
+
+/* Entrada: los conjuntos, en fila delante del remolino. */
+.parade { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: end; justify-items: center; min-height: min(860px, 100svh); padding-top: 96px; background: var(--night) }
+#sky { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated }
+.parade::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 46% at 50% 26%, #1c1033f2 30%, #1c1033a6 70%, #1c103366) }
+.parade > div { padding: 0 20px 34px; text-align: center }
+.parade h1 { font-size: clamp(38px, 6.6vw, 92px); text-wrap: balance }
+.parade p { max-width: 40ch; margin: 16px auto 0; font-size: clamp(19px, 1.8vw, 24px); line-height: 1.4; color: #efe6ff }
+.parade picture { display: block; width: max(100%, 1100px) }
+.parade picture img { display: block; width: 100%; height: auto; max-width: none; max-height: 58svh; object-fit: cover; object-position: 50% 0 }
+
+/* Elegir clase, como en la guía. */
+.pick { display: flex; flex-wrap: wrap; gap: 8px }
+.pick button { min-height: 46px; padding: 9px 20px 10px; border: 0; color: var(--cream); background: #ffffff1f; font: 700 17px Cinzel, Georgia, serif; clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px) }
+.pick button:hover { background: #ffffff38 }
+.pick button:focus-visible { outline-offset: -5px }
+.pick [aria-pressed=true], .pick [aria-pressed=true]:hover { background: var(--gold); color: var(--deep) }
+
+.evos { --bg: #8a3517; background: var(--bg); color: #fff; transition: background-color .3s }
+.evos.arcanista { --bg: #47307f }
+.evos.centinela { --bg: #2d5b33 }
+.evos .pick { margin: 30px 0 34px }
+.tree { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 2fr) minmax(0, 2fr); gap: 0 26px }
+.tier { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: 14px 26px }
+.tier.base { grid-template-columns: 1fr }
+.tier > h3 { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; font-size: 24px; white-space: nowrap }
+.tier > h3::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--gold); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%) }
+.tier > h3::after { content: ""; flex: 1; height: 4px; margin-right: -26px; background: var(--gold) }
+.tier:last-child > h3::after { margin-right: 0 }
+.form img { display: block; width: 100%; height: auto; aspect-ratio: 602 / 700; object-fit: contain }
+.base .form img { aspect-ratio: .74; object-position: 50% 100% }
+.form h4 { margin: 12px 0 6px; font: 700 23px/1.15 Cinzel, Georgia, serif; color: var(--cream); text-wrap: balance }
+.form p { margin: 0 0 10px; line-height: 1.4 }
+.form .up { font-weight: 700; color: var(--cream) }
+.form .up span { display: block }
+.form .wears { font-size: 16px }
+.evos .note { max-width: 70ch; margin: 34px 0 0 }
+
+/* Vitrinas: la pieza se queda a la vista mientras se recorre el estante. */
+.hall { --c: #b18aff }
+.night { color: #efe6ff; background: radial-gradient(50% 46% at 22% 42%, color-mix(in oklab, var(--night), var(--c) 32%), transparent), var(--night) }
+.forge { background: var(--deep) }
+.case { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .95fr) minmax(0, 1.2fr); gap: 0 44px; align-items: start; margin-top: 34px }
+.stage { position: sticky; top: 76px; text-align: center }
+.info { position: sticky; top: 96px }
+.stage .arch { width: min(100%, 480px, 62svh) }
+.stage .arch canvas { left: 20%; top: 14%; width: 60%; height: 73.5%; image-rendering: pixelated }
+.stage .arch > img { inset: 0; width: 100%; height: 100% }
+.piece { background-size: 400% 400%; cursor: grab; touch-action: pan-y; user-select: none; transition: opacity .15s }
+.piece:active { cursor: grabbing }
+.piece.wait { opacity: 0 }
+.arch .piece { left: 50%; bottom: 3%; height: 84%; aspect-ratio: 308 / 560; translate: -50% }
+#alas .arch .piece { height: 72%; aspect-ratio: 569 / 500 }
+.plate { position: relative; isolation: isolate; width: min(100%, 460px, 58svh); aspect-ratio: 480 / 560; margin-inline: auto; display: grid; place-items: center }
+.plate::before { content: ""; position: absolute; inset: 0; z-index: -1; clip-path: var(--cut); background: radial-gradient(closest-side, color-mix(in oklab, var(--raised), var(--c) 46%), var(--raised)); }
+.plate .piece { height: 96%; aspect-ratio: 394 / 560 }
+.hint { margin: 14px 0 0; font-size: 16px }
+.info .level { width: fit-content; margin: 0; padding: 4px 16px 5px; background: var(--c); color: var(--deep); font-weight: 700; clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 50%, calc(100% - 7px) 100%, 7px 100%, 0 50%) }
+.info h3 { margin: 14px 0 6px; font-size: clamp(28px, 2.7vw, 38px); text-wrap: balance }
+.info > p { margin: 0 0 12px }
+.info .wearer { font-weight: 700; color: var(--c) }
+.info dl { margin: 18px 0; display: grid; gap: 14px }
+.info dt { font: 700 18px Cinzel, Georgia, serif; color: var(--gold) }
+.info dd { margin: 2px 0 0 }
+.shelf ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px }
+.shelf li button { --c: #fff; display: grid; grid-template-rows: 1fr auto; justify-items: center; width: 100%; height: 132px; padding: 8px 6px 5px; border: 0; border-bottom: 4px solid #ffffff2b; background: #ffffff12; color: inherit; font: 700 16px Cinzel, Georgia, serif }
+.shelf li img { width: 100%; height: 88px; object-fit: contain; transition: scale .15s }
+.shelf li button:hover img { scale: 1.08 }
+.shelf li button:hover { background: #ffffff24 }
+.shelf li [aria-pressed=true], .shelf li [aria-pressed=true]:hover { border-color: var(--c); background: linear-gradient(transparent, color-mix(in oklab, var(--c) 48%, transparent)), #ffffff12; color: #fff }
+#alas .shelf ul { margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.last { text-align: center }
+.last .gets { justify-content: center; max-width: none }
+
+@media (max-width: 1080px) {
+	.tree { grid-template-columns: minmax(0, 1fr) }
+	.tree { gap: 34px }
+	.tier.base { display: none }
+	.tier > h3::after { margin-right: 0 }
+	.case { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 32px }
+	.shelf { grid-column: 1 / -1 }
+	.shelf ul { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)) }
+	#alas .shelf ul { grid-template-columns: repeat(6, minmax(0, 1fr)) }
+	.stage, .info { position: static }
+}
+@media (max-width: 760px) {
+	.bar .wide { display: none }
+	.parade { min-height: 0; padding-top: 100px }
+	.parade picture { width: 116% }
+	.parade picture img { max-height: none }
+	.pick button { flex: 1 1 auto; padding-inline: 12px; font-size: 16px }
+	.tier { gap: 14px 16px }
+	.form h4 { font-size: 20px }
+	.form p { font-size: 17px }
+	.case { grid-template-columns: minmax(0, 1fr); gap: 22px }
+	.stage .arch, .plate { width: min(84%, 340px) }
+	/* En el móvil el estante es una tira bajo la pieza, para verla cambiar al tocar. */
+	.shelf { order: 1 }
+	.info { order: 2 }
+	.shelf ul, #alas .shelf ul { display: flex; overflow-x: auto; margin: 12px calc(var(--side) * -1) 0; padding: 0 var(--side) 8px; scrollbar-width: thin }
+	.shelf li { flex: 0 0 84px }
+	.shelf li button { height: 118px }
+	.shelf li img { height: 74px }
+}
+@media (prefers-reduced-motion: reduce) { .evos, .piece, .shelf li img { transition: none } }
