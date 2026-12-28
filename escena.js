@@ -21,8 +21,8 @@
 		en: { level: (n) => `From level ${n}`, shots: { prev: "Previous", next: "Next", close: "Close", one: "Screenshot" } },
 	};
 	const ALT_EN = {
-		p_magma: "The Magma Demon in its pit", p_portal: "The portal to the Guardian's Dungeon at night",
-		p_eclipse: "Three shadows attack in the Eclipse Threshold", p_aldea_aire: "A marble village seen from the air", p_exposicion: "The display room with armour and weapons",
+		p_magma: "The Magma Demon, surrounded in its pit", p_portal: "Three heroes before the portal to the Guardian's Dungeon",
+		p_eclipse: "The Herald of the Eclipse, in the last dungeon", p_aldea_aire: "The village with the home fully upgraded: a grand mansion by the square", p_boveda: "The Frost Queen, in her vault", i_heroes: "Illustration: the three classes, with their wings", i_aldea: "Illustration: a village square", i_caballero: "Illustration: a lord of the dungeons",
 	};
 	const calm = matchMedia("(prefers-reduced-motion: reduce)");
 	const english = () => document.documentElement.lang !== "es";
@@ -93,7 +93,7 @@
 
 	// ------------------------------------------------------------ capturas
 
-	const links = [...document.querySelectorAll("#shots a")], viewer = $("viewer"), [prev, next, close] = viewer.querySelectorAll("button");
+	const links = [...document.querySelectorAll("#shots a, #arte a")], viewer = $("viewer"), [prev, next, close] = viewer.querySelectorAll("button");
 	const altEs = links.map((a) => a.firstElementChild.alt);
 	let shot = 0;
 	function open(i) {

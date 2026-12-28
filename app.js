@@ -10,7 +10,7 @@
 	// El español de la página está en el HTML; aquí va su inglés y lo que se escribe desde el código.
 	const EN = {
 		ranking: "Ranking", news: "News", lead: "Build your village, step through the portals and challenge what waits inside.",
-		showTitle: "See it in action", startTitle: "Start in three steps",
+		showTitle: "See it in action", artTitle: "How we picture it", artLead: "Illustrations made with AI, inspired by the game. They are not screenshots.", startTitle: "Start in three steps",
 		step1: "Download the ZIP file. It is under 60 MB and needs no sign-up.", step2: "Extract all of it into a folder: right-click, “Extract All”.",
 		step3: "Open ValoriaLand.exe (on Linux, ValoriaLand.x86_64) and create your character. New versions arrive from inside the game.",
 		warn: "This is an independent game that is not signed with Microsoft yet, so Windows may warn you the first time you open it. Download it only from this page. If you trust it, press “More info” and “Run anyway”.",

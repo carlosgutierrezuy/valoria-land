@@ -119,7 +119,7 @@ section { padding: clamp(56px, 8vw, 110px) var(--side) }
 .heroes ul img { flex: none; background: #0000004d; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); padding: 9px; width: 46px; height: 46px }
 
 .world { background: var(--deep); padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) }
-.world > img { width: 100%; height: 100%; min-height: 380px; object-fit: cover }
+.world > img { width: 100%; height: 100%; min-height: 380px; object-fit: cover; object-position: 36% 50% }
 .world > div { padding: clamp(40px, 6vw, 90px) max(5vw, 16px) clamp(40px, 6vw, 90px) clamp(24px, 4.5vw, 72px); max-width: 720px }
 .world dl { margin: 26px 0 32px; display: grid; gap: 18px }
 .world dt, .soon dt { font: 700 23px/1.2 Cinzel, Georgia, serif; color: var(--gold) }
@@ -133,6 +133,13 @@ section { padding: clamp(56px, 8vw, 110px) var(--side) }
 .show a { display: block; height: 100%; overflow: hidden }
 .show li img { display: block; width: 100%; height: 100%; aspect-ratio: 1280 / 667; object-fit: cover; transition: scale .35s }
 .show a:hover img { scale: 1.04 }
+/* Las tres a la misma altura: cada columna, según lo ancha que es su imagen. */
+.art { background: radial-gradient(60% 80% at 50% 60%, color-mix(in oklab, var(--night), #8f5bff 30%), transparent), var(--night); color: #efe6ff }
+.art p { margin: 14px 0 32px; font-size: 20px }
+.art ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1794fr 1500fr 1274fr; gap: 14px }
+.art a { display: block; overflow: hidden }
+.art img { display: block; width: 100%; height: auto; transition: scale .35s }
+.art a:hover img { scale: 1.04 }
 #viewer { border: 0; padding: 0; background: none; color: #fff; width: min(96vw, 1280px, 170svh); max-width: none; margin: auto; overflow: visible }
 #viewer::backdrop { background: #0c0705ee }
 #viewer img { display: block; width: 100%; height: auto }
@@ -237,7 +244,7 @@ td small { display: block; color: #bba98d; font-size: 15px }
 	.who .level, .who .tale { margin-inline: auto }
 	.heroes { grid-template-columns: 1fr; gap: 84px }
 	.heroes > li > img { height: 340px }
-	.world, .show, .faq, .start ol, .soon dl { grid-template-columns: 1fr }
+	.world, .show, .faq, .start ol, .soon dl, .art ul { grid-template-columns: 1fr }
 	.world > img { min-height: 0; aspect-ratio: 16 / 10 }
 	.show video { width: min(100%, 320px); margin-inline: auto }
 	.start li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; align-items: center }
