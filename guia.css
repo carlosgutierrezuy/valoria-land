@@ -110,7 +110,6 @@ code { font: 600 .92em Consolas, monospace; color: var(--cream); background: #00
 #comandos { background: var(--deep) }
 #comandos code { background: var(--raised) }
 #comandos .note::before { background: var(--raised) }
-#comandos .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 36px }
 
 /* Talentos: se elige clase y la placa toma su color. */
 .pick { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 52px }
@@ -118,14 +117,18 @@ code { font: 600 .92em Consolas, monospace; color: var(--cream); background: #00
 .pick button:hover { color: var(--gold) }
 .pick button:focus-visible { outline-offset: -5px }
 .pick [aria-pressed=true], .pick [aria-pressed=true]:hover { background: var(--bg); color: #fff }
-.build { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 20px 52px; align-items: end; padding: 40px 48px 0; color: #fff; background: var(--bg) }
+.build { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 20px 48px; align-items: center; padding: 40px 48px; color: #fff; background: var(--bg) }
 .build + .build { margin-top: 24px }
 .pick + .builds .build { margin: 0 }
 .pick button, .build { --bg: #8a3517 }
 .pick .arcanista, .build.arcanista { --bg: #47307f }
 .pick .centinela, .build.centinela { --bg: #2d5b33 }
-.build > img { display: block; width: auto; height: auto; max-height: 540px; margin: 0 auto; filter: drop-shadow(0 10px 0 #0000002e) }
-.build > div { align-self: start; padding-bottom: 42px }
+/* Volando con su conjunto y sus alas: una tira de 8 fotogramas que se ve de uno en uno. */
+.build figure { margin: 0; text-align: center }
+.fly > div { overflow: hidden }
+.fly img { display: block; width: 800%; height: auto; max-width: none }
+.fly::after { content: ""; display: block; width: 38%; height: 14px; margin: 26px auto 0; border-radius: 50%; background: #00000059 }
+.build figcaption { margin-top: 18px; font-size: 17px; line-height: 1.4 }
 .build h3 { font-size: 34px }
 .branches, .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px }
 .doc .build h4 { margin: 0 0 8px; color: var(--cream) }
@@ -157,25 +160,31 @@ code { font: 600 .92em Consolas, monospace; color: var(--cream); background: #00
 	.party > img { animation: arrive .7s cubic-bezier(.2, .9, .25, 1) backwards }
 	.party .arcanista { animation-delay: .15s }
 	.party .centinela { animation-delay: .3s }
+	.fly img { animation: flap .95s steps(8) infinite }
+	.fly > div { animation: hover 1.9s ease-in-out infinite alternate }
+	.fly::after { animation: shade 1.9s ease-in-out infinite alternate }
 	@supports (animation-timeline: scroll()) {
 		.toc { animation: thread linear both; animation-timeline: scroll(root) }
 		.path .boss { animation: emerge linear both; animation-timeline: view(); animation-range: entry 30% cover 38% }
 	}
 }
 @keyframes arrive { from { opacity: 0; transform: translateY(-12%) scale(.5) } }
+@keyframes flap { to { transform: translateX(-100%) } }
+@keyframes hover { from { transform: translateY(8px) } to { transform: translateY(-12px) } }
+@keyframes shade { to { transform: scale(.76); opacity: .6 } }
 @keyframes thread { to { background-size: 100% 4px, auto } }
 @keyframes emerge { from { opacity: 0; transform: translateY(-14%) scale(.5) } 40% { opacity: 1 } }
 
 @media (max-width: 1000px) {
 	.keys { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-	.build { grid-template-columns: minmax(0, 180px) minmax(0, 1fr); padding-inline: 28px; gap: 28px }
+	.build { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); padding-inline: 28px; gap: 28px }
 	.terms.orders { grid-template-columns: 1fr }
 }
 @media (max-width: 760px) {
 	.doc header { grid-template-columns: 1fr; padding-top: 88px; min-height: 0 }
 	.say { padding-bottom: 0 }
 	.party { height: 88vw; max-height: 420px }
-	.steps, #comandos .steps, .cols, .keys, .split, .terms.three, #resets ul, #ayuda { grid-template-columns: 1fr }
+	.steps, .cols, .keys, .split, .terms.three, #resets ul, #ayuda { grid-template-columns: 1fr }
 	.terms.three { gap: 14px }
 	.doc .path li, .doc .path li:nth-child(n+9) { grid-column: span 6 }
 	.doc .path li:last-child { grid-column: 1 / -1 }
@@ -185,9 +194,10 @@ code { font: 600 .92em Consolas, monospace; color: var(--cream); background: #00
 	.terms.orders > div { grid-template-columns: 1fr }
 	.pick { gap: 6px }
 	.pick button { flex: 1 1 auto; padding-inline: 14px; font-size: 17px }
-	.build { grid-template-columns: 1fr; padding: 28px 22px 0 }
-	.build > img { max-height: 260px; order: 1 }
-	.build > div { padding-bottom: 0 }
+	.build { grid-template-columns: 1fr; padding: 28px 22px }
+	.fly { width: min(100%, 290px); margin-inline: auto }
 	.branches, .forms { grid-template-columns: 1fr; gap: 24px }
 	.forms { gap: 10px }
 }
+@media (min-width: 1200px) { #comandos .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 36px } }
+@media (min-width: 1001px) and (max-width: 1199px) { .build { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); padding-inline: 32px; gap: 32px } }
