@@ -1,4 +1,4 @@
-// Guía: remolinos de los portales, índice que sigue la lectura y elección de clase en los talentos.
+// Guía: remolinos de los portales, índice que sigue la lectura elección de clase en los talentos y recetas de crafteo.
 "use strict";
 {
 	const css = (e, name) => getComputedStyle(e).getPropertyValue(name).trim();
@@ -46,6 +46,84 @@
 	}
 	box.before(pick);
 	choose(builds[0]);
+
+	// ------------------------------------------------------------ crafteo: una dificultad cada vez, buscador y salto a los materiales
+
+	const recipes = document.getElementById("recipes"), bands = [...recipes.children];
+	const plain = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+	const levels = document.createElement("div"), find = document.createElement("input"), count = document.createElement("p");
+	const cards = [...recipes.querySelectorAll(".cards > li")].map((li) => [li, plain(li.textContent)]);
+	const kinds = [...recipes.querySelectorAll(".kind")], before = kinds.map((d) => d.open);
+	const sums = kinds.map((d) => d.querySelector("summary span")), totals = sums.map((x) => x.textContent);
+	levels.className = "pick";
+	const tabs = bands.map((b) => {
+		const x = document.createElement("button");
+		x.type = "button";
+		x.className = b.classList[1];
+		x.textContent = b.querySelector("h4").textContent;
+		x.onclick = () => { clear(); level(b); };
+		levels.append(x);
+		return x;
+	});
+	function level(b) {
+		bands.forEach((o, i) => {
+			o.hidden = b !== null && o !== b;
+			tabs[i].setAttribute("aria-pressed", String(o === b));
+		});
+	}
+	find.type = "search";
+	find.className = "find";
+	find.placeholder = find.ariaLabel = recipes.dataset.find;
+	count.className = "count";
+	count.setAttribute("role", "status");
+	let searching = false;
+	function search() {
+		const words = plain(find.value).split(/\s+/).filter(Boolean);
+		if (!words.length) {
+			if (searching) { clear(); level(bands[0]); }
+			return;
+		}
+		if (!searching) kinds.forEach((d, i) => { before[i] = d.open; });
+		searching = true;
+		let n = 0;
+		for (const [li, text] of cards) {
+			li.hidden = !words.every((x) => text.includes(x));
+			if (!li.hidden) n++;
+		}
+		level(null);
+		const some = (e) => e.querySelector(".cards > li:not([hidden])") !== null;
+		kinds.forEach((d, i) => {
+			sums[i].textContent = d.querySelectorAll(".cards > li:not([hidden])").length;
+			d.hidden = !(d.open = sums[i].textContent !== "0");
+		});
+		for (const b of bands) b.hidden = !some(b);
+		count.textContent = n ? `${recipes.dataset.found} ${n}` : recipes.dataset.none;
+	}
+	function clear() {
+		if (!searching) return;
+		searching = false;
+		find.value = count.textContent = "";
+		for (const [li] of cards) li.hidden = false;
+		kinds.forEach((d, i) => { d.hidden = false; d.open = before[i]; sums[i].textContent = totals[i]; });
+	}
+	find.addEventListener("input", search);
+	recipes.before(find, count, levels);
+	level(bands[0]);
+
+	function show(id) {
+		const e = id.startsWith("o-") && document.getElementById(id);
+		if (!e) return;
+		const b = e.closest(".band");
+		if (b) { clear(); level(b); }
+		for (let d = e.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
+		e.scrollIntoView({ block: "center", behavior: "auto" });
+	}
+	addEventListener("hashchange", () => show(location.hash.slice(1)));
+	document.getElementById("crafteo").addEventListener("click", (ev) => {
+		const a = ev.target.closest('a[href^="#o-"]');
+		if (a && a.hash === location.hash) show(a.hash.slice(1));  // otra vez el mismo: no hay hashchange
+	});
+	show(location.hash.slice(1));
 
 	// ------------------------------------------------------------ el otro idioma, en el mismo apartado
 

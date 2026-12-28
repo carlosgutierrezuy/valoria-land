@@ -144,6 +144,61 @@ code { font: 600 .92em Consolas, monospace; color: var(--cream); background: #00
 .doc .forms li { margin: 0; padding: 14px 18px 16px; background: #00000038 }
 .build code { display: inline-block; margin-top: 6px }
 
+/* Crafteo: recetas por dificultad. Los iconos salen de una lámina de 24 columnas (tools/guia_crafteo.py). */
+#crafteo { background: var(--deep) }
+#crafteo .note::before { background: var(--raised) }
+.o { --rows: 18 ; --s: 32px; flex: none; display: inline-block; width: var(--s); height: var(--s); background: url(img/objetos.webp?v=e6b0e404) calc(var(--x) * -1 * var(--s)) calc(var(--y) * -1 * var(--s)) / calc(24 * var(--s)) calc(var(--rows) * var(--s)); image-rendering: pixelated; vertical-align: middle }
+.x0 { --x: 0 } .x1 { --x: 1 } .x2 { --x: 2 } .x3 { --x: 3 } .x4 { --x: 4 } .x5 { --x: 5 } .x6 { --x: 6 } .x7 { --x: 7 } .x8 { --x: 8 } .x9 { --x: 9 } .x10 { --x: 10 } .x11 { --x: 11 } .x12 { --x: 12 } .x13 { --x: 13 } .x14 { --x: 14 } .x15 { --x: 15 } .x16 { --x: 16 } .x17 { --x: 17 } .x18 { --x: 18 } .x19 { --x: 19 } .x20 { --x: 20 } .x21 { --x: 21 } .x22 { --x: 22 } .x23 { --x: 23 }
+.y0 { --y: 0 } .y1 { --y: 1 } .y2 { --y: 2 } .y3 { --y: 3 } .y4 { --y: 4 } .y5 { --y: 5 } .y6 { --y: 6 } .y7 { --y: 7 } .y8 { --y: 8 } .y9 { --y: 9 } .y10 { --y: 10 } .y11 { --y: 11 } .y12 { --y: 12 } .y13 { --y: 13 } .y14 { --y: 14 } .y15 { --y: 15 } .y16 { --y: 16 } .y17 { --y: 17 } .y18 { --y: 18 } .y19 { --y: 19 }
+.ladder { list-style: none; padding: 0; max-width: none !important; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px }
+.doc .ladder li { margin: 0; padding: 18px 20px; background: var(--raised); clip-path: var(--cut) }
+.ladder a { display: flex; align-items: center; gap: 10px; min-height: 40px; color: var(--cream); text-decoration: none }
+.ladder a:first-child { font-weight: 700 }
+.ladder span { display: block; margin: 6px 0 2px; font-size: 16px }
+.ladder a:hover, .cost a:hover { color: var(--gold) }
+.find { display: block; width: min(100%, 520px); margin-top: 24px; padding: 13px 18px; border: 0; background: var(--cream); color: var(--deep); font: 600 19px "Source Sans 3", "Segoe UI", sans-serif }
+.find::placeholder { color: #6d5b45; opacity: 1 }
+.count { min-height: 1.5em; margin: 8px 0 0 }
+#crafteo .pick { margin-top: 12px }
+.band { --bg: #2d5b33; margin-top: 24px; padding: 30px 34px 36px; color: #fff; background: var(--bg) }
+.band.normal, .pick .normal { --bg: #1f5a72 }
+.band.dificil, .pick .dificil { --bg: #7e3418 }
+.band.muydificil, .pick .muydificil { --bg: #47307f }
+.band.legendaria, .pick .legendaria { --bg: #6d4a08 }
+.pick .facil { --bg: #2d5b33 }
+.pick + .band { margin-top: 0 }
+.pick:has(+ .recipes) + .recipes .band { margin-top: 0 }
+.doc .band > h4 { margin: 0; font-size: 30px; color: #fff }
+.band > p { margin: 4px 0 18px; font-size: 20px }
+.kind { border-top: 2px solid #ffffff40 }
+.kind summary { cursor: pointer; padding: 14px 0; font: 700 21px Cinzel, Georgia, serif; color: var(--cream) }
+.kind summary::marker { color: var(--gold) }
+.kind summary span { font: 600 17px "Source Sans 3", "Segoe UI", sans-serif; margin-left: 6px }
+.cards, .finds, .cost, .rows { list-style: none; padding: 0; margin: 0 }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 14px; padding-bottom: 26px }
+.doc .cards > li { position: relative; margin: 0; padding: 16px 18px 16px 76px; background: #00000047; overflow-wrap: anywhere }
+.cards > li > .o { --s: 48px; position: absolute; left: 14px; top: 14px }
+.cards h5 { margin: 0; font: 700 19px/1.25 "Source Sans 3", "Segoe UI", sans-serif; color: var(--cream) }
+.cards h5 span { color: var(--gold) }
+.tier { margin: 2px 0 0; font-size: 16px }
+.cards .fine { margin: 8px 0 0; font-size: 16px; line-height: 1.4 }
+.cost { margin-top: 8px }
+.doc .cost li { margin: 0 }
+.cost a { display: flex; align-items: center; gap: 8px; min-height: 36px; color: inherit; text-decoration: none; line-height: 1.2 }
+.cost b { min-width: 1.2em; text-align: right; color: var(--cream) }
+.suit details { margin-top: 12px }
+.kind .suit summary { font: 700 17px "Source Sans 3", "Segoe UI", sans-serif; cursor: pointer; padding: 6px 0; color: var(--cream) }
+.doc .rows > li { margin: 10px 0 0 }
+.rows li > b { margin-left: 8px; color: var(--cream) }
+.rows .cost { margin-top: 2px }
+#crafteo > .finds + h4, #crafteo > p + h4 { margin-top: 32px }
+.finds { max-width: none !important; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 0 32px }
+.doc .finds li { margin: 0; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-bottom: 1px solid #ffffff2e }
+.finds .o { --s: 48px }
+.finds b { color: var(--cream); font-size: 19px }
+.finds p { margin: 2px 0 0; font-size: 17px; line-height: 1.4 }
+#crafteo :target, #crafteo .here { outline: 3px solid var(--gold); outline-offset: 4px }
+
 #resets { background: var(--gold); color: var(--deep) }
 #resets h2 { color: var(--deep) }
 #resets ul { margin: 26px 0 0; padding: 0; max-width: none; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 60px; font-size: 21px; font-weight: 500 }
@@ -198,6 +253,8 @@ code { font: 600 .92em Consolas, monospace; color: var(--cream); background: #00
 	.fly { width: min(100%, 290px); margin-inline: auto }
 	.branches, .forms { grid-template-columns: 1fr; gap: 24px }
 	.forms { gap: 10px }
+	.band { padding: 24px 16px 28px }
+	.doc .cards > li { padding: 14px 14px 14px 70px }
 }
 @media (min-width: 1200px) { #comandos .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 36px } }
 @media (min-width: 1001px) and (max-width: 1199px) { .build { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); padding-inline: 32px; gap: 32px } }
