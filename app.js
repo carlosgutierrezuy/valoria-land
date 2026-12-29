@@ -10,6 +10,7 @@
 	// El español de la página está en el HTML; aquí va su inglés y lo que se escribe desde el código.
 	const EN = {
 		ranking: "Ranking", news: "News", lead: "Build your village, step through the portals and challenge what waits inside.",
+		filmTitle: "The last light", filmLead: "Cénit, the Nadir and the night Valoria broke into a thousand fragments. The story of the world in just over a minute, narrated and subtitled in Spanish.",
 		showTitle: "See it in action", artTitle: "How we picture it", artLead: "Illustrations made with AI, inspired by the game. They are not screenshots.", startTitle: "Start in three steps",
 		step1: "Download the ZIP file. It is under 60 MB and needs no sign-up.", step2: "Extract all of it into a folder: right-click, “Extract All”.",
 		step3: "Open ValoriaLand.exe (on Linux, ValoriaLand.x86_64) and create your character. New versions arrive from inside the game.",
