@@ -110,7 +110,7 @@ section { padding: clamp(56px, 8vw, 110px) var(--side) }
 .heroes > li::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#ffffff26, transparent 45%), var(--bg); clip-path: var(--cut) }
 .heroes > .arcanista { --bg: #47307f }
 .heroes > .centinela { --bg: #2d5b33 }
-.heroes > li > img { display: block; height: clamp(320px, 31vw, 430px); width: auto; margin: -76px auto 18px; transition: translate .25s; filter: drop-shadow(0 10px 0 #0000002e) }
+.heroes > li > img { display: block; height: clamp(380px, 34vw, 480px); width: auto; max-width: 100%; margin: -76px auto 18px; transition: translate .25s; filter: drop-shadow(0 10px 0 #0000002e) }
 .heroes > li:hover > img { translate: 0 -8px }
 .heroes h3 { font-size: 27px }
 .heroes p { margin: 8px 0 18px }

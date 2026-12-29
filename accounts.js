@@ -11,6 +11,9 @@
 		asked: "Withdrawal registered. The refund is on its way.", late: "The 14 days to withdraw have passed. If something is wrong with your purchase, write to us.", manual: "We have registered your withdrawal with today's date, but the refund did not go out on its own. We will send it ourselves: you do not need to do anything else.",
 		paid: "Payment received. Your purchase can take a few seconds to appear.", cancelled: "Payment cancelled. You have not been charged.", already: "You already have this look, or part of this pack.",
 		error: "That did not work. Try again in a moment.", expired: "Your session has expired. Sign in again.", closed: "The shop is not open yet.", signin: "Sign-in was not completed. Try again.",
+		support: "Support for Valoria", supportReady: (p) => `You are signed in. To support with ${p}, press the amount.`, supportClosed: "Support is not open yet.",
+		supportAsk: (p) => `We will refund ${p}. Up to 10 potions will be removed from the backpack of the character who collected them and, if it is your only contribution, so will your name on the board.`,
+		names: { pendiente: "We are reviewing your name. It will appear once we approve it.", aprobado: "Your name is on the board.", rechazado: "We could not approve this name. Try another one.", quitado: "Your name is not on the board.", nombre_malo: "Use between 3 and 24 characters, without links or symbols such as < > @ /.", sin_apoyo: "To appear on the board you need a contribution that has not been refunded." },
 	} : {
 		buy: "Comprar", soon: "Próximamente", enter: "Entrar y comprar", owned: "Ya lo tienes", zen: (n) => `o ${n} Zen, jugando`, apart: (p) => `Por separado, ${p}`, turn: "Verlo por todos los lados", both: "Vienen las dos versiones",
 		all: "Todo", groups: { pack: "Packs", skin: "Skins", espalda: "Espalda", cabeza: "Cabeza", ropa: "Ropa" },
@@ -19,6 +22,9 @@
 		asked: "Desistimiento registrado. La devolución está en camino.", late: "Ya han pasado los 14 días para desistir. Si tu compra tiene algún problema, escríbenos.", manual: "Hemos registrado tu desistimiento con fecha de hoy, pero la devolución no ha salido sola. La haremos a mano: no tienes que hacer nada más.",
 		paid: "Pago recibido. Tu compra puede tardar unos segundos en aparecer.", cancelled: "Pago cancelado. No se te ha cobrado nada.", already: "Ya tienes este aspecto, o parte de este pack.",
 		error: "No ha funcionado. Vuelve a intentarlo dentro de un momento.", expired: "Tu sesión ha caducado. Vuelve a entrar.", closed: "La tienda todavía no está abierta.", signin: "No se ha completado la entrada. Vuelve a intentarlo.",
+		support: "Apoyo a Valoria", supportReady: (p) => `Ya has entrado. Para apoyar con ${p}, pulsa la cantidad.`, supportClosed: "Los apoyos aún no están abiertos.",
+		supportAsk: (p) => `Te devolveremos ${p}. Se retirarán hasta 10 pociones de la mochila del personaje que las recogió y, si es tu única aportación, tu nombre del tablón.`,
+		names: { pendiente: "Estamos revisando tu nombre. Se verá cuando lo aprobemos.", aprobado: "Tu nombre está en el tablón.", rechazado: "No hemos podido aprobar este nombre. Prueba con otro.", quitado: "Tu nombre no está en el tablón.", nombre_malo: "Usa entre 3 y 24 caracteres, sin enlaces ni signos como < > @ /.", sin_apoyo: "Para aparecer en el tablón hace falta una aportación sin devolver." },
 	};
 	// Solo para enseñarlo: qué se vende y a qué precio lo decide la función create-checkout-session.
 	const SALE = (window.TIENDA ?? []).filter((x) => x.cents);
@@ -30,7 +36,7 @@
 	const tr = (pair) => pair[EN ? 1 : 0];
 	const $ = (id) => document.getElementById(id);
 	const HERE = location.origin + location.pathname;
-	const PASE = "valoria.cuenta", SECRETO = "valoria.entrada", TIENDA = "valoria.tienda";
+	const PASE = "valoria.cuenta", SECRETO = "valoria.entrada", TIENDA = "valoria.tienda", APOYO = "valoria.apoyo";
 
 	const el = (tag, text, cls) => {
 		const e = document.createElement(tag);
@@ -76,9 +82,11 @@
 		return r;
 	}
 	const url64 = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-	async function signIn(article) {
-		if (article) sessionStorage.setItem(TIENDA, article);
-		else sessionStorage.removeItem(TIENDA);
+	async function signIn(article, amount) {
+		for (const [key, value] of [[TIENDA, article], [APOYO, amount]]) {
+			if (value) sessionStorage.setItem(key, value);
+			else sessionStorage.removeItem(key);
+		}
 		const secret = url64(crypto.getRandomValues(new Uint8Array(32)));
 		sessionStorage.setItem(SECRETO, secret);
 		const proof = url64(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(secret)));
@@ -93,13 +101,16 @@
 	}
 
 	// ---- pantalla
-	let owned = new Set(), busy = false, open = true;
+	let owned = new Set(), busy = false, open = true, supportOpen = false;
 	function show() {
 		$("panel-sin-sesion").hidden = Boolean(session);
 		for (const id of ["panel-con-sesion", "historial"]) $(id).hidden = !session;
 		$("arriba").classList.toggle("lit", Boolean(session));
 		swirl(session ? "#ffcf5c" : "#8f5bff");
-		if (!session) owned = new Set();
+		if (!session) {
+			owned = new Set();
+			$("mecenas").hidden = true;
+		}
 		paintButtons();
 		if (!session) return;
 		$("email-perfil").textContent = session.user.email ?? "";
@@ -107,7 +118,9 @@
 		$("fecha-perfil").textContent = new Date(session.user.since).toLocaleDateString(LOCALE);
 	}
 	const cards = new Map();
+	const amounts = [...$("cantidades").children];
 	function paintButtons() {
+		for (const b of amounts) b.disabled = busy || !supportOpen;
 		for (const [x, { button }] of cards) {
 			const mine = x.pieces.some((p) => owned.has(p));
 			button.textContent = mine ? T.owned : !open ? T.soon : session ? T.buy : T.enter;
@@ -167,8 +180,9 @@
 		return await r.json();
 	}
 	async function history() {
-		const [bought, zen] = await Promise.all([
+		const [bought, supports, zen] = await Promise.all([
 			rows("compras?select=id,articulo,piezas,amount_cents,prueba,status,created_at,desistida&order=created_at.desc"),
+			rows("apoyos?select=id,amount_cents,prueba,status,created_at,desistida&order=created_at.desc"),
 			rows("zen_transactions?select=zen_amount,amount_cents,prueba,status,recogida,created_at&order=created_at.desc"),
 		]);
 		owned = new Set(bought.filter((c) => c.status === "completed").flatMap((c) => c.piezas));
@@ -182,8 +196,10 @@
 			row.append(el("td", new Date(t.created_at).toLocaleDateString(LOCALE)), el("td", name + (t.prueba ? T.test : "")), el("td", euros(t.amount_cents)), last);
 			return row;
 		};
-		const list = bought.map((c) => {
-			const x = (window.TIENDA ?? []).find((s) => s.id === c.articulo), name = x ? tr(x.name) : c.articulo;
+		for (const s of supports) s.apoyo = true;
+		const all = bought.concat(supports);
+		const list = all.map((c) => {
+			const x = (window.TIENDA ?? []).find((s) => s.id === c.articulo), name = c.apoyo ? T.support : x ? tr(x.name) : c.articulo;
 			if (c.status === "refunded") return [c, line(c, name, T.refunded, "back")];
 			if (c.desistida) return [c, line(c, name, T.returning, "wait")];
 			const row = line(c, name, T.yours, "done");
@@ -198,7 +214,7 @@
 		list.sort(([a], [b]) => Date.parse(b.created_at) - Date.parse(a.created_at));
 		$("tabla-historial").replaceChildren(...list.map(([, row]) => row));
 		$("historial-vacio").hidden = list.length > 0;
-		return bought;
+		return all;
 	}
 	// Desistir: se pide y se confirma en dos pasos, en una fila bajo la compra.
 	function ask(row, c, name) {
@@ -213,7 +229,7 @@
 		});
 		const both = el("p", "", "gets");
 		both.append(yes, no);
-		cell.append(el("p", T.ask(name, euros(c.amount_cents))), both);
+		cell.append(el("p", c.apoyo ? T.supportAsk(euros(c.amount_cents)) : T.ask(name, euros(c.amount_cents))), both);
 		box.append(cell);
 		row.after(box);
 		yes.focus();
@@ -222,10 +238,11 @@
 		buttons.forEach((b) => { b.disabled = true; });
 		say("");
 		try {
-			const r = await call("/functions/v1/create-checkout-session", { method: "POST", body: JSON.stringify({ desistir: c.id }) });
+			const r = await call("/functions/v1/create-checkout-session", { method: "POST", body: JSON.stringify(c.apoyo ? { desistir_apoyo: c.id } : { desistir: c.id }) });
 			const d = await r.json();
 			say(r.ok ? T.asked : { fuera_de_plazo: T.late, devolucion_pendiente: T.manual }[d.error] ?? T.error);
 			await watch((all) => all.some((x) => x.id === c.id && x.status === "refunded") || !r.ok);
+			if (c.apoyo) await patron();
 		} catch (e) {
 			say(e.message === "expired" ? T.expired : T.error);
 			buttons.forEach((b) => { b.disabled = false; });
@@ -233,20 +250,63 @@
 	}
 	// El aviso de Stripe llega aparte: se mira unas cuantas veces más.
 	async function watch(done) {
-		for (let i = 0; !done(await history()) && i < 5; i++) await new Promise((ok) => setTimeout(ok, 2000));
+		for (let i = 0; i < 6; i++) {
+			if (i) await new Promise((ok) => setTimeout(ok, 2000));
+			if (done(await history())) return true;
+		}
+		return false;
 	}
-	async function buy(x) {
+	// ---- apoyar a Valoria. El intento distingue otra aportación de un doble clic: cambia al volver a cargar la página o si Stripe contesta con un fallo, que si no lo repetiría.
+	const tries = new Map();
+	const support = (cents) => {
+		if (!tries.has(cents)) tries.set(cents, crypto.randomUUID());
+		return pay({ apoyo: cents, intento: tries.get(cents) });
+	};
+	const buy = (x) => pay({ articulo: x.id });
+	// El nombre del tablón. Solo se manda al pulsar.
+	const nameState = (state) => {
+		$("estado-mecenas").textContent = T.names[state] ?? T.error;
+		$("btn-quitar-nombre").hidden = !["pendiente", "aprobado", "rechazado"].includes(state);
+	};
+	async function patron() {
+		const r = await call("/functions/v1/create-checkout-session", { method: "POST", body: JSON.stringify({ mecenas: true }) });
+		if (!r.ok) return;
+		const d = await r.json();
+		$("mecenas").hidden = !d.apoya;
+		$("nombre-mecenas").value = d.nombre ?? d.propuesta;
+		if (d.estado) nameState(d.estado);
+		else {
+			$("estado-mecenas").textContent = "";
+			$("btn-quitar-nombre").hidden = true;
+		}
+	}
+	async function putName(name) {
+		const buttons = $("mecenas").querySelectorAll("button");
+		buttons.forEach((b) => { b.disabled = true; });
+		try {
+			const r = await call("/functions/v1/create-checkout-session", { method: "POST", body: JSON.stringify({ nombre: name }) });
+			const d = await r.json();
+			if (r.ok) nameState(d.estado);
+			else $("estado-mecenas").textContent = T.names[d.error] ?? T.error;
+		} catch (e) {
+			if (e.message === "expired") say(T.expired);
+			else $("estado-mecenas").textContent = T.error;
+		}
+		buttons.forEach((b) => { b.disabled = false; });
+	}
+	async function pay(what) {
 		busy = true;
 		paintButtons();
 		say("");
 		try {
-			const r = await call("/functions/v1/create-checkout-session", { method: "POST", body: JSON.stringify({ articulo: x.id, idioma: EN ? "en" : "es" }) });
+			const r = await call("/functions/v1/create-checkout-session", { method: "POST", body: JSON.stringify({ ...what, idioma: EN ? "en" : "es" }) });
 			const d = await r.json();
 			if (r.ok && d.url?.startsWith("https://checkout.stripe.com/")) {
 				location.href = d.url;
 				return;
 			}
-			say({ tienda_cerrada: T.closed, ya_lo_tienes: T.already }[d.error] ?? T.error);
+			tries.clear();
+			say({ tienda_cerrada: T.closed, apoyo_cerrado: T.supportClosed, ya_lo_tienes: T.already }[d.error] ?? T.error);
 			if (d.error === "ya_lo_tienes") await history();
 		} catch (e) {
 			say(e.message === "expired" ? T.expired : T.error);
@@ -264,6 +324,12 @@
 		}
 		$("lista-aspectos").append(...SALE.map(card));
 		filter(null);
+		for (const b of amounts) b.addEventListener("click", () => session ? support(Number(b.dataset.centimos)) : signIn("", b.dataset.centimos));
+		$("mecenas").addEventListener("submit", (e) => {
+			e.preventDefault();
+			putName($("nombre-mecenas").value);
+		});
+		$("btn-quitar-nombre").addEventListener("click", () => putName(""));
 		$("btn-entrar-google").addEventListener("click", () => signIn(""));
 		$("btn-cerrar-sesion").addEventListener("click", signOut);
 		// Al volver de Stripe con «atrás», el navegador recupera la página con los botones apagados.
@@ -274,8 +340,10 @@
 			$("modo-prueba").hidden = !d.prueba;
 			open = d.abierta !== false;
 			$("tienda-cerrada").hidden = open;
+			supportOpen = d.apoyo === true;
+			$("apoyo-cerrado").hidden = supportOpen;
 			paintButtons();
-		}).catch(() => {});
+		}).catch(() => { $("apoyo-cerrado").hidden = supportOpen; });
 
 		const query = new URLSearchParams(location.search);
 		if (location.search || location.hash.includes("error")) window.history.replaceState(null, "", HERE);
@@ -286,21 +354,32 @@
 			if (query.has("code") && secret) await token("pkce", { auth_code: query.get("code"), code_verifier: secret });
 			if ((query.has("code") || query.has("error")) && !session) say(T.signin);
 			show();
-			const paid = query.get("pago"), before = sessionStorage.getItem(TIENDA);
+			const paid = query.get("pago"), before = sessionStorage.getItem(TIENDA), amount = sessionStorage.getItem(APOYO);
 			sessionStorage.removeItem(TIENDA);
+			sessionStorage.removeItem(APOYO);
 			if (query.has("articulo")) point(query.get("articulo"));
 			if (before && session && query.has("code")) {
 				const x = point(before);
 				if (x) say(T.ready(tr(x.name)));
 			}
+			const chosen = session && query.has("code") && amounts.find((b) => b.dataset.centimos === amount);
+			if (chosen) {
+				chosen.classList.add("elegida");
+				$("apoyo").scrollIntoView();
+				say(T.supportReady(euros(Number(amount))));
+			}
 			if (paid === "cancelado") say(T.cancelled);
 			if (paid === "exito") say(T.paid);
+			if (paid === "apoyo") $("gracias").hidden = $("apoyo-tarda").hidden = false;
 			if (!session) return;
 			const had = new Set((await history()).map((c) => c.id));
-			if (paid !== "exito") return;
-			$("historial").scrollIntoView();
+			if (paid === "exito") $("historial").scrollIntoView();
+			else if (paid === "apoyo") $("apoyo").scrollIntoView();
+			else return await patron();
 			// Al volver de pagar, la compra puede estar ya apuntada: cuenta como nueva si es de hace un momento.
-			await watch((all) => all.some((c) => !had.has(c.id) || Date.now() - Date.parse(c.created_at) < 60000));
+			const there = await watch((all) => all.some((c) => !had.has(c.id) || Date.now() - Date.parse(c.created_at) < 60000));
+			if (there) $("apoyo-tarda").hidden = true;
+			await patron();
 		} catch (e) {
 			show();
 			say(e.message === "expired" ? T.expired : T.error);
