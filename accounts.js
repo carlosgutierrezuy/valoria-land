@@ -28,6 +28,7 @@
 	};
 	// Solo para enseñarlo: qué se vende y a qué precio lo decide la función create-checkout-session.
 	const SALE = (window.TIENDA ?? []).filter((x) => x.cents);
+	const RETIRED = [{ id: "mochila", name: ["Mochila de trotamundos", "Globetrotter's Backpack"] }];  // ya no se venden, pero salen en «Tus compras»
 	const GROUPS = ["pack", "skin", "espalda", "cabeza", "ropa"];
 	const PLAZO = 15 * 864e5; // el mismo que en pago.ts
 	const LOCALE = EN ? "en-GB" : "es-ES";
@@ -199,7 +200,7 @@
 		for (const s of supports) s.apoyo = true;
 		const all = bought.concat(supports);
 		const list = all.map((c) => {
-			const x = (window.TIENDA ?? []).find((s) => s.id === c.articulo), name = c.apoyo ? T.support : x ? tr(x.name) : c.articulo;
+			const x = [...(window.TIENDA ?? []), ...RETIRED].find((s) => s.id === c.articulo), name = c.apoyo ? T.support : x ? tr(x.name) : c.articulo;
 			if (c.status === "refunded") return [c, line(c, name, T.refunded, "back")];
 			if (c.desistida) return [c, line(c, name, T.returning, "wait")];
 			const row = line(c, name, T.yours, "done");
