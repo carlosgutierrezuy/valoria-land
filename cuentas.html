@@ -58,23 +58,6 @@
 	<div class="arch" aria-hidden="true"><canvas id="swirl" width="36" height="52"></canvas><img src="img/arcos/laberinto.webp" alt="" width="480" height="587"><div class="turning"></div></div>
 </header>
 <main id="contenido">
-	<section class="apoyo" id="apoyo">
-		<p class="flag" id="apoyo-cerrado" hidden><b>Los apoyos aún no están abiertos.</b></p>
-		<p class="flag" id="gracias" hidden><b>Gracias por hacer crecer Valoria.</b> Recoge tus pociones al entrar en tu mundo.</p>
-		<p id="apoyo-tarda" role="status" hidden>Pago recibido. Puede tardar unos minutos en aparecer en «Tus compras»: si no sale, vuelve a cargar esta página. No hace falta pagar otra vez.</p>
-		<h2>Ayuda a crecer a Valoria</h2>
-		<p class="intro">Tu apoyo paga nuevos mundos, criaturas y mejoras.</p>
-		<div class="cantidades" id="cantidades" role="group" aria-label="Cantidad con la que apoyar"><button type="button" data-centimos="300">3 €</button><button type="button" data-centimos="500">5 €</button><button type="button" data-centimos="1000">10 €</button><button type="button" data-centimos="2500">25 €</button></div>
-		<p class="regalo"><b>De regalo:</b> 10 pociones festivas y, si quieres, tu nombre en el tablón de mecenas de la plaza. La cantidad no cambia el regalo. No da ninguna ventaja en el juego.</p>
-		<form id="mecenas" class="mecenas" hidden>
-			<h3>¿Quieres aparecer en el tablón?</h3>
-			<p>Lo verán los demás jugadores en la plaza, sin la cantidad. Antes lo revisamos. Puedes cambiarlo o quitarlo cuando quieras.</p>
-			<label for="nombre-mecenas">Nombre que se verá</label>
-			<div class="fila"><input id="nombre-mecenas" type="text" minlength="3" maxlength="24" autocomplete="off" required><button class="get small" type="submit">Aparecer en el tablón</button><button id="btn-quitar-nombre" class="get small second" type="button" hidden>Quitar mi nombre</button></div>
-			<p id="estado-mecenas" role="status"></p>
-		</form>
-		<p class="terms">Impuestos incluidos. Pago único, que puedes repetir. Cobra Stripe, que figura como vendedor. Las pociones se recogen en la edición gratuita, versión 1.0 o posterior, con esta misma cuenta. Tienes 14 días para pedir la devolución. Si eres menor de edad, pide permiso antes. Al apoyar aceptas las <a href="condiciones.html#es-apoyo">condiciones</a>.</p>
-	</section>
 	<section class="shop" id="tienda">
 		<p class="flag" id="modo-prueba" hidden><b>Modo de prueba.</b> La tienda abrirá pronto.</p>
 		<p class="flag" id="tienda-cerrada" hidden><b>La tienda aún no está abierta.</b> Abrirá pronto. Mientras tanto puedes ver los aspectos y sus precios.</p>
@@ -98,6 +81,23 @@
 		</table>
 		<p id="historial-vacio" hidden>Aún no has comprado nada.</p>
 		<p class="terms">Tienes 14 días desde cada compra para desistir de ella con el botón de esta tabla. Te devolvemos todo el dinero por el mismo medio con el que pagaste. Si algo falla, escribe a <a href="mailto:valorialand@gmail.com">valorialand@gmail.com</a>.</p>
+	</section>
+	<section class="apoyo" id="apoyo">
+		<p class="flag" id="apoyo-cerrado" hidden><b>Los apoyos aún no están abiertos.</b></p>
+		<p class="flag" id="gracias" hidden><b>Gracias por hacer crecer Valoria.</b> Recoge tus pociones al entrar en tu mundo.</p>
+		<p id="apoyo-tarda" role="status" hidden>Pago recibido. Puede tardar unos minutos en aparecer en «Tus compras»: si no sale, vuelve a cargar esta página. No hace falta pagar otra vez.</p>
+		<h2>Ayuda a crecer a Valoria</h2>
+		<p class="intro">Tu apoyo paga nuevos mundos, criaturas y mejoras.</p>
+		<div class="cantidades" id="cantidades" role="group" aria-label="Cantidad con la que apoyar"><button type="button" data-centimos="300">3 €</button><button type="button" data-centimos="500">5 €</button><button type="button" data-centimos="1000">10 €</button><button type="button" data-centimos="2500">25 €</button></div>
+		<p class="regalo"><b>De regalo:</b> 10 pociones festivas y, si quieres, tu nombre en el tablón de mecenas de la plaza. La cantidad no cambia el regalo. No da ninguna ventaja en el juego.</p>
+		<form id="mecenas" class="mecenas" hidden>
+			<h3>¿Quieres aparecer en el tablón?</h3>
+			<p>Lo verán los demás jugadores en la plaza, sin la cantidad. Antes lo revisamos. Puedes cambiarlo o quitarlo cuando quieras.</p>
+			<label for="nombre-mecenas">Nombre que se verá</label>
+			<div class="fila"><input id="nombre-mecenas" type="text" minlength="3" maxlength="24" autocomplete="off" required><button class="get small" type="submit">Aparecer en el tablón</button><button id="btn-quitar-nombre" class="get small second" type="button" hidden>Quitar mi nombre</button></div>
+			<p id="estado-mecenas" role="status"></p>
+		</form>
+		<p class="terms">Impuestos incluidos. Pago único, que puedes repetir. Cobra Stripe, que figura como vendedor. Las pociones se recogen en la edición gratuita, versión 1.0 o posterior, con esta misma cuenta. Tienes 14 días para pedir la devolución. Si eres menor de edad, pide permiso antes. Al apoyar aceptas las <a href="condiciones.html#es-apoyo">condiciones</a>.</p>
 	</section>
 	<section class="member" id="membresias">
 		<img src="img/arte/heroes.webp" alt="" loading="lazy">

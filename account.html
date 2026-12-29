@@ -58,23 +58,6 @@
 	<div class="arch" aria-hidden="true"><canvas id="swirl" width="36" height="52"></canvas><img src="img/arcos/laberinto.webp" alt="" width="480" height="587"><div class="turning"></div></div>
 </header>
 <main id="content">
-	<section class="apoyo" id="apoyo">
-		<p class="flag" id="apoyo-cerrado" hidden><b>Support is not open yet.</b></p>
-		<p class="flag" id="gracias" hidden><b>Thank you for helping Valoria grow.</b> Collect your potions when you enter your world.</p>
-		<p id="apoyo-tarda" role="status" hidden>Payment received. It can take a few minutes to appear in “Your purchases”: if it does not, reload this page. There is no need to pay again.</p>
-		<h2>Help Valoria grow</h2>
-		<p class="intro">Your support pays for new worlds, creatures and improvements.</p>
-		<div class="cantidades" id="cantidades" role="group" aria-label="Amount to support with"><button type="button" data-centimos="300">€3</button><button type="button" data-centimos="500">€5</button><button type="button" data-centimos="1000">€10</button><button type="button" data-centimos="2500">€25</button></div>
-		<p class="regalo"><b>As a gift:</b> 10 festive potions and, if you like, your name on the patrons’ board in the plaza. The amount does not change the gift. It gives no advantage in the game.</p>
-		<form id="mecenas" class="mecenas" hidden>
-			<h3>Would you like to appear on the board?</h3>
-			<p>Other players will see it in the plaza, without the amount. We review it first. You can change it or remove it at any time.</p>
-			<label for="nombre-mecenas">Name to show</label>
-			<div class="fila"><input id="nombre-mecenas" type="text" minlength="3" maxlength="24" autocomplete="off" required><button class="get small" type="submit">Appear on the board</button><button id="btn-quitar-nombre" class="get small second" type="button" hidden>Remove my name</button></div>
-			<p id="estado-mecenas" role="status"></p>
-		</form>
-		<p class="terms">Taxes included. A single payment, which you can repeat. Stripe takes the payment and appears as the seller. The potions are collected in the free edition, version 1.0 or later, with this same account. You have 14 days to ask for a refund. If you are under age, ask for permission first. By supporting you accept the <a href="condiciones.html#en-apoyo">terms</a>.</p>
-	</section>
 	<section class="shop" id="tienda">
 		<p class="flag" id="modo-prueba" hidden><b>Test mode.</b> The shop will open soon.</p>
 		<p class="flag" id="tienda-cerrada" hidden><b>The shop is not open yet.</b> It will open soon. Until then you can look at the items and their prices.</p>
@@ -98,6 +81,23 @@
 		</table>
 		<p id="historial-vacio" hidden>You have not bought anything yet.</p>
 		<p class="terms">You have 14 days from each purchase to withdraw from it with the button in this table. We refund the full amount to the payment method you used. If something fails, write to <a href="mailto:valorialand@gmail.com">valorialand@gmail.com</a>.</p>
+	</section>
+	<section class="apoyo" id="apoyo">
+		<p class="flag" id="apoyo-cerrado" hidden><b>Support is not open yet.</b></p>
+		<p class="flag" id="gracias" hidden><b>Thank you for helping Valoria grow.</b> Collect your potions when you enter your world.</p>
+		<p id="apoyo-tarda" role="status" hidden>Payment received. It can take a few minutes to appear in “Your purchases”: if it does not, reload this page. There is no need to pay again.</p>
+		<h2>Help Valoria grow</h2>
+		<p class="intro">Your support pays for new worlds, creatures and improvements.</p>
+		<div class="cantidades" id="cantidades" role="group" aria-label="Amount to support with"><button type="button" data-centimos="300">€3</button><button type="button" data-centimos="500">€5</button><button type="button" data-centimos="1000">€10</button><button type="button" data-centimos="2500">€25</button></div>
+		<p class="regalo"><b>As a gift:</b> 10 festive potions and, if you like, your name on the patrons’ board in the plaza. The amount does not change the gift. It gives no advantage in the game.</p>
+		<form id="mecenas" class="mecenas" hidden>
+			<h3>Would you like to appear on the board?</h3>
+			<p>Other players will see it in the plaza, without the amount. We review it first. You can change it or remove it at any time.</p>
+			<label for="nombre-mecenas">Name to show</label>
+			<div class="fila"><input id="nombre-mecenas" type="text" minlength="3" maxlength="24" autocomplete="off" required><button class="get small" type="submit">Appear on the board</button><button id="btn-quitar-nombre" class="get small second" type="button" hidden>Remove my name</button></div>
+			<p id="estado-mecenas" role="status"></p>
+		</form>
+		<p class="terms">Taxes included. A single payment, which you can repeat. Stripe takes the payment and appears as the seller. The potions are collected in the free edition, version 1.0 or later, with this same account. You have 14 days to ask for a refund. If you are under age, ask for permission first. By supporting you accept the <a href="condiciones.html#en-apoyo">terms</a>.</p>
 	</section>
 	<section class="member" id="membresias">
 		<img src="img/arte/heroes.webp" alt="" loading="lazy">
