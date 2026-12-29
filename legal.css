@@ -1,0 +1,37 @@
+/* Privacidad y condiciones de compra. Sin guiones: el idioma lo elige el enlace (#es, #en). */
+@supports selector(:has(a)) {
+	body:not(:has(.en:target, .en :target)) > .en, body:has(.en:target, .en :target) > .es { display: none }
+}
+.law, .legal footer { position: relative; border-top: 36px solid; border-image: url(img/cenefa.png) 36 0 0 0 / 36px 0 0 0 / 0 round }
+.deed { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: end; min-height: 430px; padding: 110px var(--side) 0; overflow: hidden; background: radial-gradient(46% 90% at 76% 70%, color-mix(in oklab, var(--night), #8f5bff 46%), transparent), var(--night) }
+.deed > div { align-self: center; padding-bottom: 40px }
+.deed h1 { font-size: clamp(38px, 5.6vw, 76px); text-wrap: balance }
+.deed p { max-width: 52ch; margin: 16px 0 0; font-size: 20px; color: #efe6ff }
+.deed > img { display: block; justify-self: center; width: auto; height: auto; max-height: 340px; margin-bottom: -6px; filter: drop-shadow(0 0 50px #8f5bff80) }
+.law { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 0 clamp(32px, 6vw, 96px); align-items: start; padding: 72px var(--side) 90px; background: var(--hide) }
+.index { position: sticky; top: 96px }
+.index p { margin: 0 0 12px; font: 700 20px Cinzel, Georgia, serif; color: var(--gold) }
+.index ol { list-style: none; margin: 0; padding: 0; border-left: 4px solid var(--raised) }
+.index a { display: block; padding: 8px 0 8px 18px; margin-left: -4px; border-left: 4px solid transparent; color: var(--text); text-decoration: none; line-height: 1.3 }
+.index a:hover { border-color: var(--gold); color: var(--gold) }
+.clauses { max-width: 68ch; font-size: 19px }
+.clauses section { padding: 0 0 40px }
+.clauses h2 { display: flex; gap: 16px; align-items: baseline; font-size: clamp(25px, 2.6vw, 32px); text-wrap: balance }
+.clauses h2::before { content: ""; flex: none; width: 16px; height: 16px; background: var(--gold); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%) }
+.clauses section:target h2 { color: var(--gold) }
+.clauses p { margin: 14px 0 0 }
+.clauses ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 10px }
+.clauses li { padding-left: 20px; border-left: 4px solid var(--bronze) }
+.clauses b { color: var(--cream) }
+.clauses a { overflow-wrap: anywhere }
+@media (max-width: 860px) {
+	.deed { min-height: 0; grid-template-columns: minmax(0, 1fr) 34%; gap: 12px; padding-top: 96px }
+	.deed > div { padding-bottom: 32px }
+	.deed p { font-size: 18px }
+	.law { grid-template-columns: minmax(0, 1fr); gap: 44px; padding-block: 44px 50px }
+	.index { position: static }
+}
+@media (max-width: 600px) {
+	.deed { grid-template-columns: 1fr }
+	.deed > img { max-height: 190px }
+}

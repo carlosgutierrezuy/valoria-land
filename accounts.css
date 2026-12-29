@@ -1,0 +1,111 @@
+/* Valoria Land — páginas de cuenta. Colores, letras, placas, pasos y barra vienen de style.css. */
+main > section, body > footer { position: relative; border-top: 36px solid; border-image: url(img/cenefa.png) 36 0 0 0 / 36px 0 0 0 / 0 round }
+main button.get, .gateway button.get { border: 0; background: none }
+button.get:disabled { opacity: .55; cursor: wait }
+.bar a[aria-current]:not(.get) { color: var(--gold) }
+
+/* Entrada: el portal, violeta sin sesión y dorado con ella. */
+.gateway { --c: #b18aff; position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(20px, 5vw, 80px); align-items: center; min-height: min(820px, 100svh); padding: 104px var(--side) 48px; background: var(--night) }
+.gateway.lit { --c: #ffcf5c }
+#sky { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated }
+.gateway::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 90% at 24% 50%, #1c1033fa 40%, #1c1033b8 80%, #1c103380) }
+.gateway h1 { font-size: clamp(42px, 6.4vw, 88px) }
+.gateway .who { min-height: 0 }
+.gateway .lead { max-width: 34ch; margin: 18px 0 28px; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.45; color: #efe6ff }
+.fine { margin: 18px 0 0; font-size: 16px; color: #d6c9ee }
+.gateway .fine { margin-top: 18px }
+/* El botón de Google sigue sus normas: fondo blanco y la «G» con sus colores. */
+.google { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 56px; padding: 12px 28px; border: 0; background: #fff; color: #1f1f1f; font-weight: 600; font-size: 19px; transition: translate .15s, box-shadow .15s; box-shadow: 0 0 0 3px var(--deep), 0 0 44px #8f5bff99 }
+.google:hover { translate: 0 -2px; box-shadow: 0 0 0 3px var(--deep), 0 0 60px #b18affcc }
+.google:active { translate: 0 1px }
+.gateway .nombre { margin-top: 20px; font: 700 clamp(22px, 2.4vw, 32px)/1.2 Cinzel, Georgia, serif; color: #fff; overflow-wrap: anywhere }
+.email { color: #d6c9ee; overflow-wrap: anywhere }
+.saldo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 26px 0 }
+.saldo b { font: 800 clamp(48px, 6vw, 80px)/1 Cinzel, Georgia, serif; color: var(--gold); font-variant-numeric: tabular-nums }
+.saldo span { font-size: 21px; font-weight: 600; color: var(--cream) }
+.gateway .arch { width: min(100%, 470px, 66svh) }
+.gateway .arch::before { transition: opacity .4s }
+.lit .arch::before { opacity: .6 }
+.arch > img { inset: 0; width: 100%; height: 100% }
+/* 16 vistas en una tira; se pasa de una a otra a saltos, como el resto de lo que gira en el juego. */
+.coin { left: 24%; top: 27%; width: 52%; aspect-ratio: 320 / 384; background: url(img/zen/zen-giro.webp) 0 0 / 1600% 100%; animation: spin 1.8s steps(16, jump-none) infinite, bob 3.6s ease-in-out infinite alternate }
+@keyframes spin { to { background-position-x: 100% } }
+@keyframes bob { from { translate: 0 -3% } to { translate: 0 4% } }
+
+/* Tienda: el Zen sobresale de su placa, como los héroes de la portada. */
+.shop { background: var(--hide) }
+.flag { width: fit-content; margin: 0 0 20px; padding: 6px 24px 7px; background: var(--gold); color: var(--deep); clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 9px 100%, 0 50%) }
+.paquetes { list-style: none; padding: 0; margin: 130px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px }
+.paquete { --bg: #6b4527; position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; padding: 0 14px 24px; text-align: center; color: #fff }
+.paquete:nth-child(2) { --bg: #2d5b33 }
+.paquete:nth-child(3) { --bg: #0F625D }
+.paquete:nth-child(4) { --bg: #47307f }
+.paquete:nth-child(5) { --bg: #8a3517 }
+.paquete::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(90% 46% at 50% 14%, #ffd76a4d, transparent), linear-gradient(#ffffff1f, transparent 45%), var(--bg); clip-path: var(--cut) }
+.paquete img { display: block; width: auto; height: 190px; max-width: 108%; margin: -84px 0 20px; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 8px 0 #0000002e); transition: translate .25s }
+.paquete:nth-child(1) img { height: 150px; margin-top: -44px }
+.paquete:nth-child(2) img { height: 172px; margin-top: -66px }
+.paquete:nth-child(5) img { height: 214px; margin-top: -108px }
+.paquete:hover img { translate: 0 -8px }
+.paquete h3 { font-size: clamp(21px, 1.9vw, 26px); font-variant-numeric: lining-nums; white-space: nowrap }
+.paquete p { margin: 4px 0 0 }
+.paquete .precio { margin: 16px 0 18px; font-size: 25px; font-weight: 700; color: var(--cream); font-variant-numeric: tabular-nums }
+.paquete button { width: 100%; margin-top: auto; padding-inline: 6px }
+.terms { max-width: 70ch; margin: 32px 0 0 }
+
+.start ol { margin-bottom: 26px }
+.start li b { color: #ffe39a }
+
+.log { background: var(--deep) }
+.log table { margin-top: 24px }
+.log th { color: var(--gold); font: 700 18px Cinzel, Georgia, serif }
+.log td { padding-block: 14px }
+.log td:first-child { width: auto; font: inherit; color: inherit }
+.log td:nth-child(3) { font: 700 20px Cinzel, Georgia, serif; color: var(--gold) }
+.log td span { display: inline-block; padding: 3px 16px 4px; font-weight: 700; font-size: 16px; white-space: nowrap; background: var(--raised); color: var(--text); clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 50%, calc(100% - 7px) 100%, 7px 100%, 0 50%) }
+.log .wait { background: var(--gold); color: var(--deep) }
+.log .done { background: var(--turquoise); color: #fff }
+#historial-vacio { font-size: 20px }
+
+.member { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; padding: 0; background: #7e3418; color: #fff }
+.member > img { order: 1; display: block; width: 100%; height: 100%; max-height: 420px; object-fit: cover; object-position: 50% 30% }
+.member > div { padding: clamp(40px, 6vw, 80px) clamp(24px, 4.5vw, 72px) clamp(40px, 6vw, 80px) max(5vw, 16px, (100vw - 1200px) / 2) }
+.member p { max-width: 50ch; font-size: 20px }
+
+/* Avisos: a la vista estés donde estés de la página. */
+#mensaje { position: fixed; z-index: 6; left: 50%; bottom: 22px; translate: -50%; width: max-content; max-width: min(92vw, 620px); margin: 0; padding: 16px 28px; background: var(--cream); color: var(--deep); font-weight: 600; clip-path: var(--cut); animation: pop .2s ease-out }
+
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		.paquete img { animation: rise ease-out both; animation-timeline: view(); animation-range: entry 0% cover 26% }
+	}
+}
+@keyframes rise { from { opacity: 0; transform: translateY(70px) scale(.7) } }
+
+@media (max-width: 1080px) {
+	.paquetes { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 120px }
+	.paquete { grid-column: span 2 }
+	.paquete:nth-child(n+4) { grid-column: span 3 }
+}
+@media (max-width: 760px) {
+	.gateway { grid-template-columns: 1fr; gap: 34px; min-height: 0; padding-top: 100px; padding-bottom: 40px }
+	.gateway .who { text-align: left }
+	.gateway::before { background: linear-gradient(#1c1033f2 55%, #1c103380) }
+	.gateway .arch { width: min(78%, 320px) }
+	.google { width: 100% }
+	.paquetes { grid-template-columns: 1fr; gap: 14px; margin-top: 30px }
+	.paquete, .paquete:nth-child(n+4) { grid-column: auto; display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; column-gap: 16px; padding: 16px; text-align: left }
+	.paquete img, .paquete:nth-child(n) img { grid-row: 1 / 4; align-self: center; justify-self: center; width: 100%; height: 96px; max-width: none; margin: 0; object-position: 50% 50% }
+	.paquete h3 { grid-column: 2 / -1; font-size: 24px }
+	.paquete .clase { grid-column: 2 / -1; margin: 0 }
+	.paquete .precio { grid-column: 2; margin: 8px 0 0; align-self: center; font-size: 22px }
+	.paquete button { grid-column: 3; margin: 8px 0 0; width: auto; padding-inline: 14px }
+	/* Sin sesión el botón dice más y necesita su propia línea. */
+	.gateway:not(.lit) ~ main .paquete button { grid-column: 2 / -1; width: 100% }
+	.gateway:not(.lit) ~ main .paquete img { grid-row: 1 / 5 }
+	.member { grid-template-columns: 1fr }
+	.member > img { max-height: 260px }
+	.log th, .log td { padding-inline: 4px; font-size: 16px }
+	.log td span { padding-inline: 10px; font-size: 14px }
+	.log td:nth-child(3) { font-size: 17px }
+}
