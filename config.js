@@ -3,5 +3,5 @@
 window.CONFIG = { URL: "", KEY: "" };
 
 
-// Cuenta y compra de Zen (cuentas.html). Va aparte: rellenar CONFIG enciende también el ranking.
+// Cuenta y tienda (cuentas.html). Va aparte: rellenar CONFIG enciende también el ranking.
 window.CUENTAS = { URL: "https://cvbfuuklazifrlghfhom.supabase.co", KEY: "sb_publishable_-AH1-Cra17xOpBufovLFrA_txm7ivMq" };

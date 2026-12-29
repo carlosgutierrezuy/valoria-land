@@ -18,15 +18,15 @@
 		download: "Download free for Windows", downloadLinux: "Download free for Linux",
 		about1: "Choose one of three classes and climb to level 500. Your class evolves twice and, once at the top, you can reset and start again stronger.",
 		about2: "Outside, a world to mine and build; inside the portals, dungeons with their own boss. The free edition is played solo or with anyone on your own network.",
-		guide: "Guide", account: "Account", soonNav: "Coming next", classTitle: "Choose how you fight", k1: "War Knight", k1t: "Melee. Takes the hits and protects the group. The simplest choice to start with.",
+		guide: "Guide", account: "Account and shop", shopNav: "Shop", soonNav: "Coming next", classTitle: "Choose how you fight", k1: "War Knight", k1t: "Melee. Takes the hits and protects the group. The simplest choice to start with.",
 		k2: "Arcanist", k2t: "Ranged magic. Hits many enemies at once, but is fragile.", k3: "Sentinel", k3t: "Bow and support. Lands critical hits from afar and heals.",
 		t2: "Open group portals", t2d: "One for three players and two for five, each on their own computer and on the same network.",
 		t3: "Grow your home", t3d: "Mine, craft and build. Decorate with trophies and paintings from the quests you complete.",
 		t4: "Meet in the plaza", t4d: "From level 15, an island for up to 16 players with trading, a notice board and a duel arena.",
 		guideLong: "Read the guide and commands", soonTitle: "Coming next", soonLead: "We are working on this. It is not in the version you download here yet, and it may change.",
 		s1: "Online play with Steam", s1d: "A Steam edition that lets you visit your friends' worlds and enter portals together without being on the same network.",
-		s2: "Zen shop", s2d: "You will be able to buy Zen for the free edition from your account. You will not need it to play: you also earn it by playing.",
 		s3: "Global ranking", s3d: "A table of the most advanced characters, here on the website and inside the game. Only those who choose to take part will appear.",
+		q7: "What does the shop sell?", a7: "Only looks for your character. They give no advantage, and you can also get all of them by playing. Weapons, armor and wings with stats are not sold.",
 		faqTitle: "Frequently asked questions", q1: "Do I have to pay or sign up?", a1: "No. The free edition is downloaded and played without an account.",
 		q2: "Can I play online with my friends?", a2: "Not with the free edition yet: you must be on the same network. Online play will come with the Steam edition.",
 		q3: "Does it work on Mac, Linux or mobile?", a3: "On 64-bit Windows and Linux. The Linux version is new and lightly tested: if something fails, please tell us. Not on Mac or mobile yet.",
@@ -96,6 +96,7 @@
 		document.documentElement.lang = lang;
 		for (const e of document.querySelectorAll("[data-t]")) e.textContent = (lang === "es" ? spanish : EN)[e.dataset.t];
 		for (const e of document.querySelectorAll(".guide")) e.href = lang === "es" ? "guia.html" : "guide.html";
+		for (const e of document.querySelectorAll("a.shop")) e.href = lang === "es" ? "cuentas.html" : "account.html";
 		$("lang").textContent = lang === "es" ? "English" : "Español";
 		$("lang").lang = lang === "es" ? "en" : "es";
 		$("filter").setAttribute("aria-label", say().classes);

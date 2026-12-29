@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#150E0A">
 <link rel="icon" href="img/icono.png">
 <link rel="preload" href="fuentes/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=05fd5285">
+<link rel="stylesheet" href="style.css?v=fd1ac05b">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Valoria Land", "url": "https://valorialand.com/", "image": "https://valorialand.com/img/compartir.jpg", "description": "Juego gratuito de aventura y acción en un mundo de bloques.", "genre": ["Aventura", "Acción", "RPG"], "gamePlatform": "PC", "operatingSystem": "Windows, Linux", "applicationCategory": "Game", "inLanguage": ["es", "en"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "sameAs": ["https://www.instagram.com/valoria.land/", "https://www.tiktok.com/@valoria.land", "https://x.com/ValoriaLand", "https://discord.gg/n8E8vChH9q", "https://valorialand.itch.io/valoria-land"]}</script>
 </head>
 <body class="home">
@@ -32,7 +32,7 @@
 	<a class="wide" href="#pronto" data-t="soonNav">Lo que viene</a>
 	<a class="live wide" href="#ranking" data-t="ranking">Ranking</a>
 	<a class="live wide" href="#noticias" data-t="news">Noticias</a>
-	<a class="wide" href="cuentas.html" data-t="account">Cuenta</a>
+	<a class="wide shop" href="cuentas.html" data-t="shopNav">Tienda</a>
 	<a class="wide" href="#redes" data-t="social">Redes</a>
 	<button id="lang" type="button" lang="en">English</button>
 	<a class="get small" href="#empezar" data-t="getNav">Descargar</a>
@@ -136,13 +136,13 @@
 		<details><summary data-t="q4">¿Qué ordenador necesito?</summary><p data-t="a4">Aún no hemos medido unos requisitos mínimos. Si te va lento, baja la calidad gráfica en Ajustes.</p></details>
 		<details><summary data-t="q5">¿Dónde se guarda mi partida?</summary><p data-t="a5">En tu ordenador, fuera de la carpeta del juego. Por eso puedes actualizarlo sin perder tus personajes. Si quieres, «Guardar en la nube» los guarda también con tu cuenta de Google, para seguir en otro ordenador.</p></details>
 		<details><summary data-t="q6">¿Se puede jugar con mando y en inglés?</summary><p data-t="a6">Sí a las dos cosas. El idioma se cambia en la pantalla de inicio.</p></details>
+		<details><summary data-t="q7">¿Qué se vende en la tienda?</summary><p data-t="a7">Solo aspectos para tu personaje. No dan ninguna ventaja y todos se consiguen también jugando. Las armas, las armaduras y las alas con atributos no se venden.</p></details>
 	</section>
 	<section class="soon" id="pronto">
 		<h2 data-t="soonTitle">Lo que viene</h2>
 		<p data-t="soonLead">Estamos trabajando en esto. Aún no está en la versión que se descarga aquí, y puede cambiar.</p>
 		<dl>
 			<div><dt data-t="s1">Jugar por internet con Steam</dt><dd data-t="s1d">Una edición para Steam con la que visitar el mundo de tus amigos y entrar juntos en los portales sin estar en la misma red.</dd></div>
-			<div><dt data-t="s2">Tienda de Zen</dt><dd data-t="s2d">Podrás comprar Zen para la edición gratuita desde tu cuenta. No hará falta para jugar: también se gana jugando.</dd></div>
 			<div><dt data-t="s3">Ranking global</dt><dd data-t="s3d">Una tabla con los personajes más avanzados, aquí en la web y dentro del juego. Solo saldrá quien quiera participar.</dd></div>
 		</dl>
 	</section>
@@ -180,15 +180,15 @@
 	<img src="img/logo.webp" alt="" width="420" height="509" loading="lazy">
 	<div>
 		<ul class="nets"><li><a href="https://www.instagram.com/valoria.land/" rel="me noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a></li><li><a href="https://www.tiktok.com/@valoria.land" rel="me noopener" aria-label="TikTok"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a></li><li><a href="https://x.com/ValoriaLand" rel="me noopener" aria-label="X"><svg aria-hidden="true"><use href="#i-x"/></svg></a></li><li><a href="https://discord.gg/n8E8vChH9q" rel="me noopener" aria-label="Discord"><svg aria-hidden="true"><use href="#i-discord"/></svg></a></li><li><a href="https://valorialand.itch.io/valoria-land" rel="me noopener" aria-label="itch.io"><svg aria-hidden="true"><use href="#i-itch"/></svg></a></li></ul>
-		<p><a class="guide" href="guia.html" data-t="guide">Guía</a> <a href="exposicion.html" data-t="hall">Exposición</a> <a href="privacidad.html" data-t="privacy">Privacidad</a> <a href="cuentas.html" data-t="account">Cuenta</a></p>
+		<p><a class="guide" href="guia.html" data-t="guide">Guía</a> <a href="exposicion.html" data-t="hall">Exposición</a> <a href="privacidad.html" data-t="privacy">Privacidad</a> <a class="shop" href="cuentas.html" data-t="account">Cuenta y tienda</a></p>
 		<p data-t="cookies">Esta web no usa cookies ni estadísticas.</p>
 		<p class="credit"><span data-t="credit">Emblemas de los poderes:</span> <a href="https://game-icons.net" rel="noopener">game-icons.net</a> (Delapouite, Lorc), <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener">CC BY 3.0</a>.</p>
 	</div>
 </footer>
 <dialog id="viewer" aria-label="Captura"><img alt=""><p></p><button type="button" data-go="-1" aria-label="Anterior">‹</button><button type="button" data-go="1" aria-label="Siguiente">›</button><button type="button" data-go="0" aria-label="Cerrar">×</button></dialog>
-<script src="config.js?v=f52eaa7f"></script>
+<script src="config.js?v=34863d87"></script>
 <script src="remolino.js?v=42a02c84"></script>
 <script src="escena.js?v=45fc2be5"></script>
-<script src="app.js?v=f8ad7b44"></script>
+<script src="app.js?v=66c259cb"></script>
 </body>
 </html>

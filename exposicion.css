@@ -53,6 +53,9 @@
 .piece.wait { opacity: 0 }
 .arch .piece { left: 50%; bottom: 3%; height: 84%; aspect-ratio: 308 / 560; translate: -50% }
 #alas .arch .piece { height: 72%; aspect-ratio: 569 / 500 }
+#aspecto .arch .piece { height: 82%; aspect-ratio: 357 / 500 }
+.two { justify-content: center; margin-top: 14px }
+.info .gets { margin: 22px 0 0 }
 .plate { position: relative; isolation: isolate; width: min(100%, 460px, 58svh); aspect-ratio: 480 / 560; margin-inline: auto; display: grid; place-items: center }
 .plate::before { content: ""; position: absolute; inset: 0; z-index: -1; clip-path: var(--cut); background: radial-gradient(closest-side, color-mix(in oklab, var(--raised), var(--c) 46%), var(--raised)); }
 .plate .piece { height: 96%; aspect-ratio: 394 / 560 }

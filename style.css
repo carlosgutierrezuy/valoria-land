@@ -167,7 +167,7 @@ section { padding: clamp(56px, 8vw, 110px) var(--side) }
 
 .soon { background: #7e3418; color: #fff }
 .soon p { max-width: 62ch; font-size: 20px }
-.soon dl { margin: 32px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 40px }
+.soon dl { margin: 32px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px }
 .soon dt { color: var(--cream) }
 
 .social { background: var(--gold); color: var(--deep) }

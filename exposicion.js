@@ -4,8 +4,10 @@
 	const $ = (id) => document.getElementById(id);
 	const CLASSES = ["caballero", "arcanista", "centinela"], TURNS = 16;
 	const SAY = {
-		es: { all: "Todas", every: "Cualquier clase", from: (n) => `Desde el nivel ${n}`, level: (n) => `Nivel ${n}`, start: "Al empezar", evo: "Solo se puede llevar tras la última evolución.", craft: "Se fabrica con materiales de criaturas míticas.", two: "Con 2 piezas", four: "Con las 4 piezas", parts: "Piezas", stats: "Atributos de base", turns: (a, b) => `${a} pasa a ser ${b}.`, wears: "Lleva: ", turn: "Girar la pieza", filter: "Clase" },
-		en: { all: "All", every: "Any class", from: (n) => `From level ${n}`, level: (n) => `Level ${n}`, start: "At the start", evo: "Can only be worn after the final evolution.", craft: "Crafted with materials from mythical creatures.", two: "With 2 pieces", four: "With all 4 pieces", parts: "Pieces", stats: "Base stats", turns: (a, b) => `${a} becomes ${b}.`, wears: "Wearing: ", turn: "Turn the piece", filter: "Class" },
+		es: { all: "Todas", every: "Cualquier clase", from: (n) => `Desde el nivel ${n}`, level: (n) => `Nivel ${n}`, start: "Al empezar", evo: "Solo se puede llevar tras la última evolución.", craft: "Se fabrica con materiales de criaturas míticas.", two: "Con 2 piezas", four: "Con las 4 piezas", parts: "Piezas", stats: "Atributos de base", turns: (a, b) => `${a} pasa a ser ${b}.`, wears: "Lleva: ", turn: "Girar la pieza", filter: "Clase",
+			kinds: "Tipo", any: "Todos", groups: { pack: "Packs", skin: "Skins", espalda: "Espalda", cabeza: "Cabeza", ropa: "Ropa" }, versions: "Versión", nope: "Solo con Zen", euros: "En la tienda", once: (p) => `${p}, impuestos incluidos. Pago único.`, playing: "Jugando", zen: (n) => `${n} Zen, en el espejo encantado.`, has: "Incluye", apart: (list, p) => `${list}. Por separado cuestan ${p}.`, both: "Vienen las dos versiones.", buy: "Ver en la tienda", unsold: "No se vende: solo se consigue jugando.", author: "Autor del dibujo original" },
+		en: { all: "All", every: "Any class", from: (n) => `From level ${n}`, level: (n) => `Level ${n}`, start: "At the start", evo: "Can only be worn after the final evolution.", craft: "Crafted with materials from mythical creatures.", two: "With 2 pieces", four: "With all 4 pieces", parts: "Pieces", stats: "Base stats", turns: (a, b) => `${a} becomes ${b}.`, wears: "Wearing: ", turn: "Turn the piece", filter: "Class",
+			kinds: "Type", any: "All", groups: { pack: "Packs", skin: "Skins", espalda: "Back", cabeza: "Head", ropa: "Clothes" }, versions: "Version", nope: "Zen only", euros: "In the shop", once: (p) => `${p}, taxes included. One-time payment.`, playing: "By playing", zen: (n) => `${n} Zen, at the enchanted mirror.`, has: "Includes", apart: (list, p) => `${list}. Bought separately they cost ${p}.`, both: "Both versions are included.", buy: "See it in the shop", unsold: "Not for sale: you can only get it by playing.", author: "Author of the original drawing" },
 	};
 	const texts = [...document.querySelectorAll("[data-en]")];
 	for (const e of texts) e.dataset.es = e.textContent;
@@ -16,6 +18,8 @@
 	const className = (c) => tr(SALA.evo[c].name);
 	// Un atributo: ["+5%", "Defensa", "Defense"].
 	const stat = ([v, es, en]) => `${v}\u00a0${tr([es, en])}`;
+	const euros = (cents) => (cents / 100).toLocaleString(lang === "es" ? "es-ES" : "en-GB", { style: "currency", currency: "EUR" });
+	const number = (n) => n.toLocaleString(lang === "es" ? "es-ES" : "en-GB");
 
 	function el(tag, text, ...kids) {
 		const e = document.createElement(tag);
@@ -71,10 +75,14 @@
 
 	// ------------------------------------------------------------ vitrinas
 
-	const HOME = { armadura: "dragon", arma: "espada_runica", alas: "alas_tempestad" };
+	const HOME = { armadura: "dragon", arma: "espada_runica", alas: "alas_tempestad", aspecto: "demonio" };
+	const GROUPS = ["pack", "skin", "espalda", "cabeza", "ropa"];
 	const halls = Object.keys(HOME).map((kind) => {
-		const box = $(kind), q = (s) => box.querySelector(s), piece = q(".piece"), info = q(".info"), pick = q(".pick"), shelf = q(".shelf ul");
-		const all = SALA[kind], swirl = q("canvas") && vortex(q("canvas"), 2);
+		const box = $(kind), q = (s) => box.querySelector(s), piece = q(".piece"), info = q(".info"), pick = q(".shelf .pick"), shelf = q(".shelf ul");
+		// Los aspectos se reparten por tipo y no por clase, y algunos tienen dos versiones.
+		const looks = kind === "aspecto", all = looks ? TIENDA : SALA[kind], fits = (x, k) => looks ? x.group === k : x.cls.includes(k);
+		let version = 0;
+		const swirl = q("canvas") && vortex(q("canvas"), 2);
 		let cls = null, now = all.find((x) => x.id === HOME[kind]), turn = 0, ready = false, spin = 0, loadTurn = 0;
 
 		function face(n) {
@@ -84,7 +92,7 @@
 		}
 		// Al elegirla da una vuelta entera, para enseñar que se puede girar.
 		function show() {
-			const mine = ++loadTurn, src = `img/sala/${kind}-${now.id}.webp`, pre = new Image();
+			const mine = ++loadTurn, src = `img/sala/${kind}-${now.id}${version ? "_2" : ""}.webp`, pre = new Image();
 			cancelAnimationFrame(spin);
 			piece.classList.add("wait");
 			pre.onload = () => {
@@ -105,23 +113,38 @@
 		}
 		function choose(x, link) {
 			now = x;
+			version = 0;
 			paint();
 			show();
 			if (link) history.replaceState(null, "", `#${kind}-${x.id}`);
 		}
-		function paint() {
-			const c = bright(now.color), s = say();
-			box.style.setProperty("--c", c);
-			swirl?.(now.color);
-			piece.setAttribute("aria-label", `${s.turn}: ${tr(now.name)}`);
-			pick.setAttribute("role", "group");
-			pick.setAttribute("aria-label", s.filter);
-			if (kind !== "alas") pick.replaceChildren(...[null, ...CLASSES].map((k) => choice(k ? className(k) : s.all, k === cls, () => {
-				cls = k;
-				if (k && !now.cls.includes(k)) choose(all.find((x) => x.cls.includes(k)), true);
-				else paint();
-				pick.querySelector("[aria-pressed=true]").focus();
+		function lookInfo(s) {
+			const kids = [css(el("p", now.cents ? euros(now.cents) : s.nope), "level"), el("h3", tr(now.two && version ? now.two[1] : now.name)), css(el("p", `${s.groups[now.group]} · ${s.every}`), "wearer")];
+			const rows = [];
+			if (now.parts) rows.push([s.has, s.apart(now.parts.map(tr).join(", "), euros(now.apart))]);
+			if (now.cents) rows.push([s.euros, s.once(euros(now.cents))]);
+			rows.push([s.playing, s.zen(number(now.zen))]);
+			if (now.by) rows.push([s.author, `${now.by[1]}, «${now.by[0]}» (${now.by[2]}).`]);
+			if (now.two) kids.push(el("p", s.both));
+			kids.push(el("dl", null, ...rows.map(([a, b]) => el("div", null, el("dt", a), el("dd", b)))));
+			if (now.cents) {
+				const link = css(el("a", s.buy), "get");
+				link.href = `${lang === "es" ? "cuentas" : "account"}.html?articulo=${now.id}`;
+				kids.push(css(el("p", null, link), "gets"));
+			} else kids.push(el("p", s.unsold));
+			info.replaceChildren(...kids);
+			const two = q(".two");
+			two.hidden = !now.two;
+			two.setAttribute("role", "group");
+			two.setAttribute("aria-label", s.versions);
+			two.replaceChildren(...(now.two ?? []).map((name, i) => choice(tr(name), i === version, () => {
+				version = i;
+				paint();
+				show();
+				two.querySelector("[aria-pressed=true]").focus();
 			})));
+		}
+		function gearInfo(s) {
 			const kids = [css(el("p", s.from(now.level)), "level"), el("h3", tr(now.name))];
 			const who = now.cls.length === CLASSES.length ? s.every : now.cls.map(className).join(", ");
 			kids.push(css(el("p", now.fam ? `${tr(now.fam)} · ${who}` : who), "wearer"));
@@ -131,16 +154,31 @@
 			if (now.craft) kids.push(el("p", s.craft));
 			if (now.evo && kind !== "alas") kids.push(el("p", s.evo));
 			info.replaceChildren(...kids);
+		}
+		function paint() {
+			const c = bright(now.color), s = say();
+			box.style.setProperty("--c", c);
+			swirl?.(now.color);
+			piece.setAttribute("aria-label", `${s.turn}: ${tr(now.name)}`);
+			pick.setAttribute("role", "group");
+			pick.setAttribute("aria-label", looks ? s.kinds : s.filter);
+			if (kind !== "alas") pick.replaceChildren(...[null, ...looks ? GROUPS : CLASSES].map((k) => choice(looks ? k ? s.groups[k] : s.any : k ? className(k) : s.all, k === cls, () => {
+				cls = k;
+				if (k && !fits(now, k)) choose(all.find((x) => fits(x, k)), true);
+				else paint();
+				pick.querySelector("[aria-pressed=true]").focus();
+			})));
+			looks ? lookInfo(s) : gearInfo(s);
 			const at = shelf.scrollLeft;
-			shelf.replaceChildren(...all.filter((x) => !cls || x.cls.includes(cls)).map((x) => {
+			shelf.replaceChildren(...all.filter((x) => !cls || fits(x, cls)).map((x) => {
 				const b = choice(null, x === now, () => {
 					choose(x, true);
 					shelf.querySelector("[aria-pressed=true]").focus({ preventScroll: true });
 				});
-				b.append(img(`img/sala/${kind}-${x.id}-mini.webp`, 120, 88), el("span", x.level));
+				b.append(img(`img/sala/${kind}-${x.id}-mini.webp`, 120, 88), el("span", looks ? x.cents ? euros(x.cents) : "Zen" : x.level));
 				b.style.setProperty("--c", bright(x.color));
 				b.title = tr(x.name);
-				b.setAttribute("aria-label", `${tr(x.name)}. ${s.from(x.level)}`);
+				b.setAttribute("aria-label", `${tr(x.name)}. ${looks ? x.cents ? euros(x.cents) : s.nope : s.from(x.level)}`);
 				return el("li", null, b);
 			}));
 			const on = shelf.querySelector("[aria-pressed=true]")?.parentNode;
@@ -182,6 +220,7 @@
 		for (const e of texts) e.textContent = e.dataset[lang];
 		document.title = lang === "es" ? "Sala de exposición de Valoria Land" : "Valoria Land exhibition hall";
 		for (const e of document.querySelectorAll(".guide, #guide")) e.href = lang === "es" ? "guia.html" : "guide.html";
+		for (const e of document.querySelectorAll("a.shop")) e.href = (lang === "es" ? "cuentas.html" : "account.html") + (e.closest("nav") ? "#tienda" : "");
 		$("lang").textContent = lang === "es" ? "English" : "Español";
 		$("lang").lang = lang === "es" ? "en" : "es";
 		paintTree();
