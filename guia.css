@@ -147,7 +147,7 @@ code { font: 600 .92em Consolas, monospace; color: var(--cream); background: #00
 /* Crafteo: recetas por dificultad. Los iconos salen de una lámina de 24 columnas (tools/guia_crafteo.py). */
 #crafteo { background: var(--deep) }
 #crafteo .note::before { background: var(--raised) }
-.o { --rows: 19 ; --s: 32px; flex: none; display: inline-block; width: var(--s); height: var(--s); background: url(img/objetos.webp?v=2a2cf954) calc(var(--x) * -1 * var(--s)) calc(var(--y) * -1 * var(--s)) / calc(24 * var(--s)) calc(var(--rows) * var(--s)); image-rendering: pixelated; vertical-align: middle }
+.o { --rows: 19 ; --s: 32px; flex: none; display: inline-block; width: var(--s); height: var(--s); background: url(img/objetos.webp?v=6f3a4adb) calc(var(--x) * -1 * var(--s)) calc(var(--y) * -1 * var(--s)) / calc(24 * var(--s)) calc(var(--rows) * var(--s)); image-rendering: pixelated; vertical-align: middle }
 .x0 { --x: 0 } .x1 { --x: 1 } .x2 { --x: 2 } .x3 { --x: 3 } .x4 { --x: 4 } .x5 { --x: 5 } .x6 { --x: 6 } .x7 { --x: 7 } .x8 { --x: 8 } .x9 { --x: 9 } .x10 { --x: 10 } .x11 { --x: 11 } .x12 { --x: 12 } .x13 { --x: 13 } .x14 { --x: 14 } .x15 { --x: 15 } .x16 { --x: 16 } .x17 { --x: 17 } .x18 { --x: 18 } .x19 { --x: 19 } .x20 { --x: 20 } .x21 { --x: 21 } .x22 { --x: 22 } .x23 { --x: 23 }
 .y0 { --y: 0 } .y1 { --y: 1 } .y2 { --y: 2 } .y3 { --y: 3 } .y4 { --y: 4 } .y5 { --y: 5 } .y6 { --y: 6 } .y7 { --y: 7 } .y8 { --y: 8 } .y9 { --y: 9 } .y10 { --y: 10 } .y11 { --y: 11 } .y12 { --y: 12 } .y13 { --y: 13 } .y14 { --y: 14 } .y15 { --y: 15 } .y16 { --y: 16 } .y17 { --y: 17 } .y18 { --y: 18 } .y19 { --y: 19 }
 .ladder { list-style: none; padding: 0; max-width: none !important; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px }
