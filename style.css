@@ -36,6 +36,12 @@ button { font: inherit; cursor: pointer }
 .second:hover::after { background: linear-gradient(#2fb5ac, #178079 45%, #0f5d58) }
 .small { padding: 9px 16px 10px; font-size: 16px }
 .gets { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 }
+/* Descargas: Windows a todo el ancho y, debajo, los demás sistemas a medias. */
+.systems { display: grid; grid-template-columns: 1fr 1fr; width: min(100%, 400px) }
+.systems .get { padding-inline: 12px }
+.systems .get:first-child { grid-column: 1 / -1 }
+.systems .second { padding-block: 10px 11px; font-size: 16px }
+.title .systems { margin-inline: auto }
 
 .bar { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; gap: 2px; padding: 8px max(2.5vw, 12px); background: linear-gradient(#150e0af2, #150e0acc) }
 .bar a:not(.get), .bar button { color: var(--cream); background: none; border: 0; min-height: 44px; padding: 9px 12px; text-decoration: none; font-weight: 600; white-space: nowrap }
@@ -240,7 +246,7 @@ td small { display: block; color: #bba98d; font-size: 15px }
 	.scene { align-items: end; min-height: 560px }
 	.title { padding-bottom: 28px }
 	.title h1 img { width: min(56vw, 34svh) }
-	.title .get { width: min(100%, 330px) }
+	.title .systems { width: min(100%, 330px) }
 	.gate { grid-template-columns: 1fr; margin-top: 20px }
 	.arch { width: min(84%, 340px) }
 	.who { min-height: 15em; text-align: center }
