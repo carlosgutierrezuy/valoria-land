@@ -258,3 +258,8 @@ code { font: 600 .92em Consolas, monospace; color: var(--cream); background: #00
 }
 @media (min-width: 1200px) { #comandos .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 36px } }
 @media (min-width: 1001px) and (max-width: 1199px) { .build { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); padding-inline: 32px; gap: 32px } }
+
+#movil { background: #4d1d0c; color: #fff }
+#movil a { color: #fff }
+#movil > h3, #red > h3 { margin-top: 56px }
+#red > h3 + p + .cols { margin-top: 24px }
